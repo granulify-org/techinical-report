@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="description" content="Map services with GCS, compare levels G0 to G6, and see which criteria explain each suggestion.">
+  <title>GCS simulator · Granulify</title>
+  <link rel="alternate" hreflang="pt-BR" href="../../gcs/index.html">
+  <link rel="stylesheet" href="../../visual.css">
+  <link rel="stylesheet" href="../../gcs/simulador.css">
+  <script defer src="../../idioma.js"></script>
+  <script defer src="../../gcs/modelo-gcs.js"></script>
+  <script defer src="../../gcs/simulador.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Skip to simulator</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../index.html" aria-label="Granulify home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        granulify<span>.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Executive overview</a>
+        <a class="technical-link" href="../calculation/index.html">GSM calculation <span aria-hidden="true">↗</span></a>
+        <a class="language-link" data-language href="../../gcs/index.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="frame gcs-hero" aria-labelledby="gcs-title">
+      <div>
+        <p class="kicker"><span></span> Granularity Classification Spectrum</p>
+        <h1 id="gcs-title">Where does your<br> <em>service fit?</em></h1>
+        <p class="hero-lead">Describe how a unit is deployed, what it does, and how it handles data. GCS helps you place it between a monolithic application and an on-demand function.</p>
+        <a class="action action-orange" href="#simulador">Map a service <span aria-hidden="true">↘</span></a>
+      </div>
+      <section class="architecture spectrum" aria-labelledby="spectrum-title">
+        <h2 id="spectrum-title"><span></span> Explore the spectrum</h2>
+        <div class="spectrum-body">
+          <div class="spectrum-axis"><span>← Broader scope</span><span>Narrower scope →</span></div>
+          <div id="levels" class="spectrum-steps requires-js" aria-label="GCS levels"></div>
+          <div class="spectrum-profile" id="spectrum-profile" aria-live="polite">
+            <strong>G3 · Extended Microservice</strong>
+            <p>An independently deployable service owns its data and covers one business capability.</p>
+          </div>
+        </div>
+        <p class="spectrum-foot">The levels describe architectural forms. Their suitability depends on context.</p>
+      </section>
+    </section>
+
+    <section class="frame gcs-workspace" id="simulador" aria-labelledby="workspace-title">
+      <div class="workspace-head">
+        <div>
+          <h2 id="workspace-title">Map your architecture.</h2>
+          <p>For G0 and G1, describe the whole application. For the other levels, describe a service or function.</p>
+        </div>
+        <button type="button" id="load-examples" class="action lab-secondary requires-js">Load examples <span aria-hidden="true">↳</span></button>
+      </div>
+      <noscript><p class="gcs-notice">Enable JavaScript to add units and simulate their classification.</p></noscript>
+
+      <div class="lab-grid requires-js">
+        <section class="lab-panel editor" id="editor" aria-labelledby="editor-title">
+          <h3 id="editor-title">Add a unit</h3>
+          <form id="unit-form">
+            <div class="unit-name">
+              <label for="unit-name">Name</label>
+              <input type="text" id="unit-name" name="name" required maxlength="80" placeholder="e.g., Orders" autocomplete="off">
+            </div>
+            <div id="criteria" class="criteria-grid"></div>
+            <div class="form-actions">
+              <button type="submit" id="submit-unit" class="action action-orange">Add to inventory <span aria-hidden="true">+</span></button>
+              <button type="button" id="cancel-edit" class="action lab-secondary" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+        <section class="lab-panel inventory" aria-labelledby="inventory-title">
+          <div class="inventory-head"><h3 id="inventory-title" tabindex="-1">Inventory</h3><p id="inventory-count"></p></div>
+          <figure class="inventory-distribution" aria-labelledby="distribution-title" aria-describedby="distribution-summary distribution-pending">
+            <figcaption id="distribution-title">Components per level</figcaption>
+            <div class="distribution-radar">
+              <canvas id="distribution-plot" width="608" height="520" aria-hidden="true"></canvas>
+              <ol class="distribution-labels" id="distribution-labels" role="list"></ol>
+            </div>
+            <p class="distribution-scale" id="distribution-scale" hidden></p>
+            <p id="distribution-summary" role="status"></p>
+            <p id="distribution-pending" hidden></p>
+          </figure>
+          <div id="inventory-list"></div>
+          <p class="storage-note" id="storage-note">The examples are fictional. Units are saved in this browser.</p>
+        </section>
+      </div>
+      <p class="sr-only" id="lab-status" role="status"></p>
+    </section>
+
+    <section class="gcs-reference" aria-labelledby="reference-title">
+      <div class="frame reference-inner">
+        <div>
+          <p class="kicker"><span></span> Dissertation Section 5.2 · Figure 11 · Tables 22 and 23</p>
+          <h2 id="reference-title">How the simulator suggests a level</h2>
+          <p>The dissertation describes heuristic profiles. This simulator suggests a level when the structural criteria match. The remaining criteria show how closely the unit fits the profile and where to investigate.</p>
+        </div>
+        <details class="calculation">
+          <summary>See the simulation rules</summary>
+          <div class="calculation-body">
+            <ul>
+              <li>A single deployment with no deployment independence is G0 or G1 depending on its internal modularity. G0 represents the entire system.</li>
+              <li>Multiple coordinated units with partial deployment independence indicate G2. Shared data and broader scope are typical.</li>
+              <li>Independently deployable services differ across G3, G4, and G5 by scope. G3 and G4 also require ownership of their data.</li>
+              <li>An independent, ephemeral function with minimal or no data and atomic scope indicates G6. A continuously running G5 service can implement a business function.</li>
+            </ul>
+            <p>The inventory helps you choose where to investigate. To track changes in indicators over time, use <a href="../calculation/index.html">GSM</a>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame footer-inner">
+      <p><strong>Granulify</strong> · Companion material to Yan de Lima Justino's dissertation, CESAR School<br><a class="paper-link" href="https://www.researchgate.net/publication/415355287_Granulify_Continuous_Microservice_Granularity_Management_with_Saturation_Signals_from_Longitudinal_Industrial_Evidence">Granulify paper on ResearchGate <span aria-hidden="true">↗</span></a></p>
+      <a href="#gcs-title">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

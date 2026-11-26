@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda como o método GSM chega ao resultado usando os mesmos cenários fictícios da apresentação executiva do Granulify.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>GSM, passo a passo · Granulify</title>
+  <link rel="alternate" hreflang="en" href="../en/calculation/index.html">
+  <link rel="stylesheet" href="../visual.css">
+  <link rel="stylesheet" href="./curso.css">
+  <script defer src="../idioma.js"></script>
+  <script defer src="../modelo.js"></script>
+  <script defer src="../checkout.js"></script>
+  <script defer src="./curso.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#trilha">Pular para a trilha</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../index.html" aria-label="Granulify, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        granulify<span>.</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#referencias">Na tese</a>
+        <a class="technical-link" href="../index.html">Visão executiva <span aria-hidden="true">↗</span></a>
+        <a class="language-link" data-language href="../en/calculation/index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero course-hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Método de Saturação de Granularidade</p>
+        <h1 id="hero-title">GSM, passo<br>a <em>passo.</em></h1>
+        <p class="hero-lead">Sua equipe mudou as fronteiras do checkout. Acompanhe o que acontece com os dados até chegar à pergunta que vale levar para a próxima revisão de arquitetura.</p>
+        <a class="action action-orange" href="#dados" data-step>Começar pelo checkout <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="architecture roadmap">
+        <figcaption><span></span> Como nasce a leitura</figcaption>
+        <ol>
+          <li><span aria-hidden="true">01</span><div><strong>Compare dois períodos</strong><small>Métricas e serviços antes e depois</small></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Resuma o que mudou</strong><small>Direção e intensidade</small></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Situe o resultado</strong><small>Histórico, inventário e classificação</small></div></li>
+        </ol>
+      </figure>
+    </section>
+
+    <div id="trilha" class="frame course">
+      <aside class="course-sidebar">
+        <div class="scenario-control requires-js">
+          <fieldset class="scenario-picker course-scenario-picker" aria-describedby="scenario-note">
+            <legend>Cenário do checkout</legend>
+            <p class="scenario-type">Divisão</p>
+            <div class="scenario-options" data-scenarios="favoravel adverso misto pequeno"></div>
+            <p class="scenario-type">União</p>
+            <div class="scenario-options scenario-options-single" data-scenarios="consolidacao"></div>
+          </fieldset>
+          <p id="scenario-note">Dados fictícios. A escolha vale para toda a trilha.</p>
+          <p id="scenario-status" class="sr-only" role="status"></p>
+        </div>
+        <nav class="step-nav" aria-label="Etapas da trilha">
+          <div class="nav-head"><strong>A trilha</strong><span id="step-progress" class="requires-js"></span></div>
+          <div class="progress-line requires-js" aria-hidden="true"><span></span></div>
+          <ol>
+            <li><a href="#dados" data-step><span>01</span> Comparar períodos</a></li>
+            <li><a href="#variacoes" data-step><span>02</span> Orientar mudanças</a></li>
+            <li><a href="#indicadores" data-step><span>03</span> Resumir indicadores</a></li>
+            <li><a href="#escore" data-step><span>04</span> Chegar ao escore</a></li>
+            <li><a href="#historico" data-step><span>05</span> Consultar o histórico</a></li>
+            <li><a href="#regime" data-step><span>06</span> Classificar o período</a></li>
+          </ol>
+          <label for="step-select" class="step-mobile requires-js">Ir para a etapa <select id="step-select"></select></label>
+        </nav>
+      </aside>
+
+      <div class="steps">
+        <section class="lesson" id="dados" aria-labelledby="dados-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 1 · As entradas</p>
+            <h2 id="dados-title" tabindex="-1">Compare o antes e o depois.</h2>
+            <p>Compare as mesmas métricas em dois períodos e conte os serviços em cada um. Assim você vê tanto o que mudou nas medidas quanto a direção do inventário.</p>
+          </div>
+          <noscript><p class="lesson-note">As medidas do checkout são fictícias.</p></noscript>
+          <div class="lesson-panel">
+            <h3 id="case-title">A entrega ganhou fôlego.</h3>
+            <p id="case-story">Pedidos e pagamentos passam a ser implantados separadamente. A entrega melhora, mas a equipe enfrenta mais trabalho para operar os dois serviços.</p>
+            <div id="case-count" class="count-flow">
+              <div><span>Antes</span><strong>8</strong> serviços</div>
+              <span aria-hidden="true">→</span>
+              <div><span>Depois</span><strong>9</strong> serviços</div>
+            </div>
+            <div id="metric-preview" class="metric-preview">
+              <p><strong>Taxa de falha de implantação</strong><span>20% → 15%</span></p>
+              <p><strong>Cobertura de testes</strong><span>75% → 84%</span></p>
+            </div>
+            <details class="lesson-more requires-js">
+              <summary>Ver todas as medidas do cenário</summary>
+              <div id="all-measures"></div>
+            </details>
+          </div>
+          <p class="lesson-note">Neste exemplo, a equipe conhece a mudança feita no checkout. Uma contagem maior, por si só, mostra que entraram mais serviços do que saíram.</p>
+          <details class="calculation">
+            <summary>Na tese <span>Equação (1) · Contagem de serviços</span></summary>
+            <div class="calculation-body"><p>ΔN = contagem do período atual − contagem anterior. A contagem registrada no inventário também aparece com a sigla CNS.</p></div>
+          </details>
+          <div class="lesson-actions"><a class="action action-orange" href="#variacoes" data-step>Comparar as métricas <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="variacoes" aria-labelledby="variacoes-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 2 · Cada métrica</p>
+            <h2 id="variacoes-title" tabindex="-1">Dê sentido a cada mudança.</h2>
+            <p>Mais cobertura de testes e menos falhas contam como mudanças favoráveis. Para dar o sinal de cada mudança, o GSM considera o que seria favorável naquela métrica.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Experimente duas métricas</h3>
+            <div class="switches requires-js" aria-label="Métrica em destaque">
+              <button type="button" data-metric="falhas" aria-pressed="true">Falhas de implantação</button>
+              <button type="button" data-metric="cobertura" aria-pressed="false">Cobertura de testes</button>
+            </div>
+            <div id="variation-view" aria-live="polite">
+              <ol class="operation-flow">
+                <li><span>Antes → depois</span><strong>20% → 15%</strong></li>
+                <li><span>Em relação ao antes</span><strong>Caiu 25%</strong></li>
+                <li data-tone="favoravel"><span>Sinal do GSM</span><strong>+25%</strong><small>Menos falhas é favorável</small></li>
+              </ol>
+            </div>
+          </div>
+          <details class="calculation">
+            <summary>Na tese <span>Equações (2) e (3) · Variação e polaridade</span></summary>
+            <div class="calculation-body">
+              <p>Divida a diferença pelo tamanho da referência anterior. Multiplique por +1 se subir é favorável ou por −1 se cair é favorável. A conta usa a forma decimal, então 25% equivale a 0,25.</p>
+              <p>Nesta configuração, uma referência menor que 0,001 em módulo produz contribuição zero. O GSM limita as variações entre −1,5 e +1,5. Esse zero de proteção deve ser lido junto com a medida original.</p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#dados" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="#indicadores" data-step>Juntar por indicador <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="indicadores" aria-labelledby="indicadores-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 3 · Os quatro indicadores</p>
+            <h2 id="indicadores-title" tabindex="-1">Encontre o meio de cada grupo.</h2>
+            <p>Reúna as métricas por assunto. Ordene os sinais do menor para o maior e pegue o valor do meio. Quando houver dois valores centrais, use a média dos dois. Esse resumo se chama <strong>mediana</strong>.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Abra um grupo</h3>
+            <div class="switches requires-js" aria-label="Indicador em destaque">
+              <button type="button" data-dimension="I1" aria-pressed="false">Equipe</button>
+              <button type="button" data-dimension="I2" aria-pressed="true">Entrega</button>
+              <button type="button" data-dimension="I3" aria-pressed="false">Código</button>
+              <button type="button" data-dimension="I4" aria-pressed="false">Operação</button>
+            </div>
+            <div id="dimension-view" aria-live="polite"><p>Na entrega, o tempo de implantação melhorou 15% e as falhas melhoraram 25%. A média dos dois sinais dá +20% para esse indicador.</p></div>
+          </div>
+          <details class="calculation">
+            <summary>Na tese <span>Equação (4) · Mediana por indicador</span></summary>
+            <div class="calculation-body"><p>Cada indicador usa a mediana das variações orientadas de suas métricas. Os quatro grupos deste exercício seguem a estrutura da tese e usam medidas fictícias escolhidas para o checkout.</p></div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#variacoes" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="#escore" data-step>Construir o escore <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="escore" aria-labelledby="escore-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 4 · Saldo, intensidade e escore</p>
+            <h2 id="escore-title" tabindex="-1">Para que lado? Com que força?</h2>
+            <p>O <strong>saldo</strong> mede a direção do conjunto. A <strong>intensidade</strong> mede o tamanho típico da mudança. Compare os mesmos quatro indicadores com e sem sinal.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Leia os quatro indicadores de dois jeitos</h3>
+            <div class="switches requires-js" aria-label="Leitura dos indicadores">
+              <button type="button" data-index="NB" aria-pressed="true">Saldo · manter os sinais</button>
+              <button type="button" data-index="TV" aria-pressed="false">Intensidade · usar só o tamanho</button>
+            </div>
+            <div id="index-view" aria-live="polite"><p>No cenário inicial, o saldo e a intensidade chegam a 10%. O escore é 0,995.</p></div>
+          </div>
+          <p class="lesson-note">Melhora e piora podem se equilibrar no saldo. A intensidade continua mostrando que houve movimento. O escore compara essas duas leituras e coloca a direção numa escala de 0 a 1.</p>
+          <details class="calculation">
+            <summary>Na tese <span>Equações (5), (6) e (9) · NB, TV e SS</span></summary>
+            <div class="calculation-body">
+              <p>NB é a mediana dos quatro indicadores com sinal. TV é a mediana dos quatro tamanhos, sem sinal. Para calcular SS, divida NB por TV, limite a razão entre −0,99 e +0,99 e use SS = (razão limitada + 1) ÷ 2.</p>
+              <p>Se TV for menor que 0,001, o método usa SS = 0,5 como proteção. Fora desse caso, o mesmo valor indica saldo zero.</p>
+              <p id="score-trace" class="requires-js"></p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#indicadores" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="#historico" data-step>Consultar o histórico <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="historico" aria-labelledby="historico-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 5 · A régua do sistema</p>
+            <h2 id="historico-title" tabindex="-1">Volte aos períodos anteriores.</h2>
+            <p>O histórico responde a duas perguntas. Qual intensidade é suficiente para continuar a leitura? Onde começa um escore alto ou baixo para este sistema?</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Monte a régua</h3>
+            <div class="switches requires-js" aria-label="Leitura do histórico">
+              <button type="button" data-history="piso" aria-pressed="true">1. Piso de evidência</button>
+              <button type="button" data-history="faixas" aria-pressed="false">2. Faixas do escore</button>
+            </div>
+            <div id="history-view" aria-live="polite"><p>Os cinco períodos anteriores dão um piso de 9% de intensidade. Quatro alcançam o piso e definem as faixas do escore. A faixa baixa vai até 0,308. A alta começa em 0,695, com valores arredondados.</p></div>
+          </div>
+          <p class="lesson-note">O período avaliado fica fora da própria régua. Ele pode entrar no histórico do próximo ciclo.</p>
+          <details class="calculation">
+            <summary>Na tese <span>Equações (10) a (13) · Janela, piso e faixas</span></summary>
+            <div class="calculation-body">
+              <p>O exemplo usa até 12 transições anteriores e requer pelo menos 3. O piso é o ponto de 25% da lista de intensidades ordenada. Nas transições que atingem o piso, os pontos de 25% e 75% da lista de escores delimitam as faixas. Este exemplo usa a interpolação linear do Apêndice C para pontos entre dois valores.</p>
+              <p id="history-scores" class="requires-js"></p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#escore" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="#regime" data-step>Chegar à classificação <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="regime" aria-labelledby="regime-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Etapa 6 · O resultado</p>
+            <h2 id="regime-title" tabindex="-1">Siga as perguntas na ordem.</h2>
+            <p>Confira se há histórico, se a intensidade chega ao piso e se a contagem mudou. Se a regra chegou até aqui, a faixa do escore ajuda a dar nome ao resultado.</p>
+          </div>
+          <div class="lesson-panel regime-panel">
+            <h3>A leitura deste cenário</h3>
+            <div id="regime-view" aria-live="polite"><p>No cenário inicial, o histórico é suficiente, a intensidade passa do piso, a contagem sobe e o escore fica na faixa alta. O resultado é decomposição eficiente.</p></div>
+          </div>
+          <div class="try-cases requires-js">
+            <p><strong>Compare cenários com o mesmo escore.</strong> O que acontece quando quase nada muda nas métricas? E quando cai a contagem?</p>
+            <div class="switches">
+              <button type="button" data-case="favoravel">Divisão com melhora</button>
+              <button type="button" data-case="pequeno">Divisão com pouca variação</button>
+              <button type="button" data-case="consolidacao">União com melhora</button>
+            </div>
+          </div>
+          <p class="lesson-note" id="leitura">Use o resultado para decidir o que investigar. Abra os indicadores e verifique as alterações feitas na arquitetura antes de atribuir a elas a melhora ou a piora.</p>
+          <details class="calculation">
+            <summary>Na tese <span>Tabela 26 · Regras de classificação</span></summary>
+            <div class="calculation-body">
+              <p>Com histórico insuficiente, TV abaixo do piso ou contagem igual, a regra para na primeira condição encontrada.</p>
+              <ul class="rules">
+                <li>Faixa alta com mais serviços dá decomposição eficiente. Com menos, consolidação eficiente.</li>
+                <li>Faixa baixa com mais serviços dá sobredecomposição. Com menos, consolidação prejudicial.</li>
+                <li>Entre as duas marcas, o resultado é saturação empírica.</li>
+              </ul>
+              <p>As faixas baixa e alta incluem seus limites. Se os limites coincidirem e o escore estiver nesse ponto, vale a faixa alta.</p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#historico" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="../index.html#decisao">Voltar à visão executiva <span aria-hidden="true">↗</span></a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="referencias">
+    <div class="frame footer-inner">
+      <p><strong>Granulify</strong> · Material complementar à tese de Yan de Lima Justino, CESAR School<br><a class="paper-link" href="https://www.researchgate.net/publication/415355287_Granulify_Continuous_Microservice_Granularity_Management_with_Saturation_Signals_from_Longitudinal_Industrial_Evidence">Artigo do Granulify no ResearchGate <span aria-hidden="true">↗</span></a></p>
+      <p>Seção 5.4 da tese · <a href="../apendice-c.html">Explorar os dados do Apêndice C <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>

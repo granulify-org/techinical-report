@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Granulify. Use GCS to map microservices and GSM to track what changes after teams adjust service boundaries.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Granulify · Microservice boundary decisions</title>
+  <link rel="alternate" hreflang="pt-BR" href="../index.html">
+  <link rel="stylesheet" href="../visual.css">
+  <script defer src="../idioma.js"></script>
+  <script defer src="../modelo.js"></script>
+  <script defer src="../checkout.js"></script>
+  <script defer src="../cenario.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="./index.html" aria-label="Granulify home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        granulify<span>.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="technical-link" href="#metodo">The method</a>
+        <a href="#decisao">Checkout case</a>
+        <a class="publication-link" href="#artigo">Paper</a>
+        <a class="language-link" data-language href="../index.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Microservice architecture</p>
+        <h1 id="hero-title">Split, merge,<br> or <em>keep as is?</em></h1>
+        <p class="hero-lead">Granulify helps teams decide which responsibilities belong together in a service. It combines a map of the architecture with evidence of how the system changes over time.</p>
+        <div class="hero-actions">
+          <a class="action action-orange" href="#metodo">Explore the method <span aria-hidden="true">↘</span></a>
+          <a class="action action-secondary" href="#decisao">See the checkout case <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+
+      <figure class="architecture">
+        <figcaption><span></span> The checkout example</figcaption>
+        <div class="architecture-plot" aria-label="The original checkout service splits into two services, Orders and Payments." role="img">
+          <div class="architecture-node origin">
+            <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+            <div><small>Before the split</small><strong>Checkout</strong></div>
+          </div>
+          <div class="fork" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="architecture-branches">
+            <div class="architecture-node branch">
+              <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+              <div><small>After the split</small><strong>Orders</strong></div>
+            </div>
+            <div class="architecture-node branch payment">
+              <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+              <div><small>After the split</small><strong>Payments</strong></div>
+            </div>
+          </div>
+        </div>
+        <p class="architecture-foot"><span>System service count</span><strong>8 <span aria-hidden="true">→</span><span class="sr-only"> to </span> 9 services</strong></p>
+      </figure>
+    </section>
+
+    <section id="metodo" class="method" aria-labelledby="method-title">
+      <div class="frame">
+        <header class="overview-heading">
+          <h2 id="method-title">Understand the design. Track what changes.</h2>
+        </header>
+        <div class="method-tools">
+          <article class="method-tool">
+            <p class="kicker"><span></span> Granularity Classification Spectrum (GCS)</p>
+            <h3>Map the architecture</h3>
+            <p>GCS classifies each unit by what it does, how it deploys, and who controls its data. The spectrum runs from G0, an application deployed as one piece, to G6, an on-demand function.</p>
+            <a class="action action-secondary" href="./gcs/index.html">Try the GCS simulator <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="method-tool">
+            <p class="kicker"><span></span> Granularity Saturation Method (GSM)</p>
+            <h3>Track the indicators</h3>
+            <p>Compare changes in team efficiency, delivery, code health, and operations. GSM considers the size of the change, the system’s own history, and whether the service count rose or fell.</p>
+            <a class="action action-secondary" href="#sinais">Explore GSM <span aria-hidden="true">↘</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisao" class="frame experiment" aria-labelledby="experiment-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker"><span></span> Fictional case · Checkout</p>
+          <h2 id="experiment-title">Was the split worth it?</h2>
+        </div>
+        <p>A store split payments out of checkout. Before repeating the move elsewhere, the team wants to understand what each service now owns and what changed in the results.</p>
+      </div>
+
+      <section class="case-map" aria-labelledby="case-map-title">
+        <header class="case-heading">
+          <p class="kicker"><span></span> Mapping with GCS</p>
+          <h3 id="case-map-title">Who owns what after the split?</h3>
+          <p>Both services own their data and can deploy independently. Their scope explains where they sit on the spectrum.</p>
+        </header>
+        <ul class="case-units" role="list">
+          <li>
+            <span class="unit-level">G3</span>
+            <div><h4>Orders</h4><p>Handles the whole order lifecycle, from creation to completion.</p></div>
+          </li>
+          <li>
+            <span class="unit-level">G4</span>
+            <div><h4>Payment authorization</h4><p>Handles approval, one part of the payment process.</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="sinais" class="case-signals" aria-labelledby="signals-title">
+        <header class="case-heading">
+          <p class="kicker"><span></span> Tracking with GSM</p>
+          <h3 id="signals-title">What happened next?</h3>
+          <p class="requires-js">Choose an outcome and see what question the indicators raise for the team.</p>
+          <noscript><p>In this scenario, the service count rises and the indicators point to improvement.</p></noscript>
+        </header>
+        <div class="simulator">
+          <fieldset class="scenario-picker requires-js">
+            <legend>Choose a scenario</legend>
+            <label><input type="radio" name="cenario" value="favoravel" checked><span class="picker-body"><small>Split</small><strong>Favorable signals</strong></span></label>
+            <label><input type="radio" name="cenario" value="adverso"><span class="picker-body"><small>Split</small><strong>Unfavorable signals</strong></span></label>
+            <label><input type="radio" name="cenario" value="misto"><span class="picker-body"><small>Split</small><strong>Mixed results</strong></span></label>
+            <label><input type="radio" name="cenario" value="pequeno"><span class="picker-body"><small>Split</small><strong>Little change</strong></span></label>
+            <label><input type="radio" name="cenario" value="consolidacao"><span class="picker-body"><small>Merge</small><strong>Favorable signals</strong></span></label>
+          </fieldset>
+
+          <div class="scenario-workspace">
+            <div class="scenario-story">
+              <p class="workspace-label">The period under review</p>
+              <h3 id="scenario-title">Delivery picked up.</h3>
+              <p id="scenario-story">Orders and payments can now be deployed separately. Delivery improves, but running two services takes more work.</p>
+            </div>
+            <div class="observations">
+              <div class="dimension-chart">
+                <h4>What the indicators show</h4>
+                <div class="chart-legend"><span>← Unfavorable</span><span>Favorable →</span></div>
+                <ul id="dimensions">
+                  <li><span>Team Efficiency</span><span>Favorable</span></li>
+                  <li><span>Delivery Quality</span><span>Favorable</span></li>
+                  <li><span>Code Technical Health</span><span>Favorable</span></li>
+                  <li><span>Operational Risk</span><span>Unfavorable</span></li>
+                </ul>
+              </div>
+              <dl class="reading" id="reading">
+                <div><dt>History</dt><dd>Sufficient</dd></div>
+                <div><dt>Size of the change</dt><dd>Above the floor</dd></div>
+                <div><dt>Service count</dt><dd>8 → 9 services</dd></div>
+                <div><dt>Score band</dt><dd>High band</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="result" id="result" data-tone="favoravel">
+            <div class="result-verdict">
+              <p class="workspace-label"><span></span> GSM classification</p>
+              <p class="result-title" id="result-title">Efficient Decomposition</p>
+            </div>
+            <div class="result-next">
+              <p class="workspace-label">A question for the team</p>
+              <p id="result-question">What improved in delivery, and what needs to change in operations before the next split?</p>
+            </div>
+          </div>
+          <p class="sr-only" id="scenario-announcement" role="status"></p>
+        </div>
+
+        <details class="calculation">
+          <summary>See the numbers behind the classification <span>Dissertation Section 5.4</span></summary>
+          <div class="calculation-body">
+            <p>The four indicators are already summarized here. Five fictional periods form the historical benchmark. The comparison follows the order of rules in the dissertation.</p>
+            <div id="scenario-numbers"><p>In the split with favorable signals, NB and TV are both 0.100, and SS is 0.995. The historical evidence floor is 0.090, and the high band starts at approximately 0.695.</p></div>
+            <p><strong>Technical reference.</strong> Equations (2)–(6) align and summarize the metrics. Equation (9) calculates the score. Equations (10)–(13) define the historical benchmark. Table 26 gives the order of the rules. Appendix C works through the full calculation using study data.</p>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <section class="frame closing" aria-labelledby="closing-title">
+      <div class="closing-inner">
+        <h2 id="closing-title">Bring the map and the evidence to your next review.</h2>
+        <div>
+          <p>Check dependencies and team context before attributing results to the change. Record why you chose to split, merge, or keep the services as they are, then revisit the indicators next cycle.</p>
+          <div class="hero-actions">
+            <a class="action action-light" href="./gcs/index.html">Map your services <span aria-hidden="true">↗</span></a>
+            <a class="action action-light" id="walkthrough-link" data-calculo href="./calculation/index.html#dados">See the calculation step by step <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame paper-reference" id="artigo" aria-labelledby="paper-title">
+      <div>
+        <p class="kicker"><span></span> Research paper</p>
+        <h2 id="paper-title" lang="en">Granulify: Continuous Microservice Granularity Management with Saturation Signals from Longitudinal Industrial Evidence</h2>
+        <p>Yan Justino, Carlos Eduardo da Silva, Rafael Batista Duarte<br><cite lang="en">Journal of Software Engineering Research and Development</cite>, 14(1), 433–459, 2026.</p>
+      </div>
+      <div class="paper-actions">
+        <a class="action action-secondary" href="https://www.researchgate.net/publication/415355287_Granulify_Continuous_Microservice_Granularity_Management_with_Saturation_Signals_from_Longitudinal_Industrial_Evidence">Read on ResearchGate <span aria-hidden="true">↗</span></a>
+        <a class="paper-link" href="https://doi.org/10.5753/jserd.2026.7575">DOI 10.5753/jserd.2026.7575</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame footer-inner">
+      <p><strong>Granulify</strong> · Companion material to Yan de Lima Justino's dissertation, CESAR School</p>
+      <a href="#conteudo">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

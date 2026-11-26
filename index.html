@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o Granulify e explore como o GCS mapeia microsserviços e o GSM acompanha os efeitos observados após mudanças na arquitetura.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Granulify · Decisões sobre fronteiras de microsserviços</title>
+  <script>
+    // Links anteriores para as etapas do cálculo continuam válidos.
+    const calculationSteps = ['#trilha', '#dados', '#variacoes', '#indicadores', '#escore', '#historico', '#regime', '#leitura', '#referencias'];
+    if (calculationSteps.includes(location.hash) || new URLSearchParams(location.search).has('cenario')) {
+      location.replace('./calculo/index.html' + location.search + location.hash);
+    }
+  </script>
+  <link rel="alternate" hreflang="en" href="./en/index.html">
+  <link rel="stylesheet" href="./visual.css">
+  <script defer src="./idioma.js"></script>
+  <script defer src="./modelo.js"></script>
+  <script defer src="./checkout.js"></script>
+  <script defer src="./cenario.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="./index.html" aria-label="Granulify, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        granulify<span>.</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="technical-link" href="#metodo">O método</a>
+        <a href="#decisao">Caso do checkout</a>
+        <a class="publication-link" href="#artigo">Artigo</a>
+        <a class="language-link" data-language href="./en/index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Arquitetura de microsserviços</p>
+        <h1 id="hero-title">Dividir, unir<br> ou <em>manter?</em></h1>
+        <p class="hero-lead">O Granulify ajuda equipes a decidir quais responsabilidades devem ficar juntas em um serviço. O método combina um mapa da arquitetura com sinais de como o sistema evolui ao longo do tempo.</p>
+        <div class="hero-actions">
+          <a class="action action-orange" href="#metodo">Conhecer o método <span aria-hidden="true">↘</span></a>
+          <a class="action action-secondary" href="#decisao">Explorar o caso do checkout <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+
+      <figure class="architecture">
+        <figcaption><span></span> O exemplo do checkout</figcaption>
+        <div class="architecture-plot" aria-label="O serviço de checkout original é dividido em dois serviços, pedidos e pagamentos." role="img">
+          <div class="architecture-node origin">
+            <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+            <div><small>Antes da divisão</small><strong>Checkout</strong></div>
+          </div>
+          <div class="fork" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="architecture-branches">
+            <div class="architecture-node branch">
+              <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+              <div><small>Após a divisão</small><strong>Pedidos</strong></div>
+            </div>
+            <div class="architecture-node branch payment">
+              <span class="node-icon" aria-hidden="true"><i></i><i></i></span>
+              <div><small>Após a divisão</small><strong>Pagamentos</strong></div>
+            </div>
+          </div>
+        </div>
+        <p class="architecture-foot"><span>Inventário do sistema</span><strong>8 <span aria-hidden="true">→</span><span class="sr-only"> para </span> 9 serviços</strong></p>
+      </figure>
+    </section>
+
+    <section id="metodo" class="method" aria-labelledby="method-title">
+      <div class="frame">
+        <header class="overview-heading">
+          <h2 id="method-title">Entenda o desenho. Acompanhe o que muda.</h2>
+        </header>
+        <div class="method-tools">
+          <article class="method-tool">
+            <p class="kicker"><span></span> Espectro de Classificação de Granularidade (GCS)</p>
+            <h3>Mapeie a arquitetura</h3>
+            <p>O GCS classifica cada unidade pelo que ela faz, como é implantada e quem controla seus dados. O espectro vai de G0, uma aplicação implantada como uma peça única, a G6, uma função sob demanda.</p>
+            <a class="action action-secondary" href="./gcs/index.html">Simular GCS <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="method-tool">
+            <p class="kicker"><span></span> Método de Saturação de Granularidade (GSM)</p>
+            <h3>Acompanhe os indicadores</h3>
+            <p>Compare o que mudou nas métricas de equipe, entrega, código e operação. O GSM considera a intensidade da mudança, o histórico do próprio sistema e se a contagem de serviços subiu ou caiu.</p>
+            <a class="action action-secondary" href="#sinais">Experimentar GSM <span aria-hidden="true">↘</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisao" class="frame experiment" aria-labelledby="experiment-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker"><span></span> Caso fictício · Checkout</p>
+          <h2 id="experiment-title">Dividir valeu a pena?</h2>
+        </div>
+        <p>Uma loja separou pagamentos do checkout. Antes de repetir a divisão em outra parte do sistema, a equipe quer entender o que passou a ser responsabilidade de cada serviço e quais resultados mudaram.</p>
+      </div>
+
+      <section class="case-map" aria-labelledby="case-map-title">
+        <header class="case-heading">
+          <p class="kicker"><span></span> Mapeamento com GCS</p>
+          <h3 id="case-map-title">Como ficaram as responsabilidades?</h3>
+          <p>Os dois serviços têm dados próprios e podem ser implantados separadamente. O escopo de cada um explica a posição no espectro.</p>
+        </header>
+        <ul class="case-units" role="list">
+          <li>
+            <span class="unit-level">G3</span>
+            <div><h4>Pedidos</h4><p>Cuida de todo o ciclo do pedido, da criação à conclusão.</p></div>
+          </li>
+          <li>
+            <span class="unit-level">G4</span>
+            <div><h4>Autorização de pagamentos</h4><p>Cuida da aprovação, uma parte do processo de pagamentos.</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="sinais" class="case-signals" aria-labelledby="signals-title">
+        <header class="case-heading">
+          <p class="kicker"><span></span> Acompanhamento com GSM</p>
+          <h3 id="signals-title">O que aconteceu depois?</h3>
+          <p class="requires-js">Escolha um desdobramento e veja qual pergunta os indicadores levantam para a equipe.</p>
+          <noscript><p>Neste cenário, a contagem de serviços sobe e os indicadores apontam melhora.</p></noscript>
+        </header>
+        <div class="simulator">
+          <fieldset class="scenario-picker requires-js">
+            <legend>Escolha o cenário</legend>
+            <label><input type="radio" name="cenario" value="favoravel" checked><span class="picker-body"><small>Divisão</small><strong>Sinais favoráveis</strong></span></label>
+            <label><input type="radio" name="cenario" value="adverso"><span class="picker-body"><small>Divisão</small><strong>Sinais adversos</strong></span></label>
+            <label><input type="radio" name="cenario" value="misto"><span class="picker-body"><small>Divisão</small><strong>Resultado misto</strong></span></label>
+            <label><input type="radio" name="cenario" value="pequeno"><span class="picker-body"><small>Divisão</small><strong>Pouca variação</strong></span></label>
+            <label><input type="radio" name="cenario" value="consolidacao"><span class="picker-body"><small>União</small><strong>Sinais favoráveis</strong></span></label>
+          </fieldset>
+
+          <div class="scenario-workspace">
+            <div class="scenario-story">
+              <p class="workspace-label">O período observado</p>
+              <h3 id="scenario-title">A entrega ganhou fôlego.</h3>
+              <p id="scenario-story">Pedidos e pagamentos passam a ser implantados separadamente. A entrega melhora, mas a equipe enfrenta mais trabalho para operar os dois serviços.</p>
+            </div>
+            <div class="observations">
+              <div class="dimension-chart">
+                <h4>O que os indicadores mostram</h4>
+                <div class="chart-legend"><span>← Desfavorável</span><span>Favorável →</span></div>
+                <ul id="dimensions">
+                  <li><span>Eficiência da equipe</span><span>Favorável</span></li>
+                  <li><span>Qualidade da entrega</span><span>Favorável</span></li>
+                  <li><span>Saúde técnica do código</span><span>Favorável</span></li>
+                  <li><span>Risco operacional</span><span>Desfavorável</span></li>
+                </ul>
+              </div>
+              <dl class="reading" id="reading">
+                <div><dt>Histórico</dt><dd>Suficiente</dd></div>
+                <div><dt>Tamanho da mudança</dt><dd>Acima do piso</dd></div>
+                <div><dt>Inventário</dt><dd>8 → 9 serviços</dd></div>
+                <div><dt>Escore no histórico</dt><dd>Faixa alta</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="result" id="result" data-tone="favoravel">
+            <div class="result-verdict">
+              <p class="workspace-label"><span></span> Leitura do GSM</p>
+              <p class="result-title" id="result-title">Decomposição eficiente</p>
+            </div>
+            <div class="result-next">
+              <p class="workspace-label">A pergunta para a equipe</p>
+              <p id="result-question">O que melhorou na entrega e o que precisa mudar na operação antes da próxima divisão?</p>
+            </div>
+          </div>
+          <p class="sr-only" id="scenario-announcement" role="status"></p>
+        </div>
+
+        <details class="calculation">
+          <summary>Ver os números por trás da leitura <span>Seção 5.4 da tese</span></summary>
+          <div class="calculation-body">
+            <p>Aqui você vê as quatro frentes já resumidas. Cinco períodos fictícios montam a referência. A comparação usa a mesma ordem de regras da tese.</p>
+            <div id="scenario-numbers"><p>Na divisão com sinais favoráveis, NB e TV valem 0,100 e SS vale 0,995. O histórico dá piso de 0,090 e faixa alta a partir de aproximadamente 0,695.</p></div>
+            <p><strong>Referência técnica.</strong> As Equações (2) a (6) orientam e resumem as métricas. A Equação (9) calcula o escore. As Equações (10) a (13) definem a referência histórica. A Tabela 26 traz a ordem das regras. O Apêndice C mostra um cálculo completo com dados do estudo.</p>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <section class="frame closing" aria-labelledby="closing-title">
+      <div class="closing-inner">
+        <h2 id="closing-title">Leve o mapa e os sinais à próxima revisão.</h2>
+        <div>
+          <p>Confira as dependências e o contexto da equipe antes de atribuir os resultados à mudança. Registre por que você escolheu dividir, unir ou manter os serviços e volte aos indicadores no próximo ciclo.</p>
+          <div class="hero-actions">
+            <a class="action action-light" href="./gcs/index.html">Mapear seus serviços <span aria-hidden="true">↗</span></a>
+            <a class="action action-light" id="walkthrough-link" data-calculo href="./calculo/index.html#dados">Ver o cálculo passo a passo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame paper-reference" id="artigo" aria-labelledby="paper-title">
+      <div>
+        <p class="kicker"><span></span> Artigo de referência</p>
+        <h2 id="paper-title" lang="en">Granulify: Continuous Microservice Granularity Management with Saturation Signals from Longitudinal Industrial Evidence</h2>
+        <p>Yan Justino, Carlos Eduardo da Silva, Rafael Batista Duarte<br><cite lang="en">Journal of Software Engineering Research and Development</cite>, 14(1), 433–459, 2026.</p>
+      </div>
+      <div class="paper-actions">
+        <a class="action action-secondary" href="https://www.researchgate.net/publication/415355287_Granulify_Continuous_Microservice_Granularity_Management_with_Saturation_Signals_from_Longitudinal_Industrial_Evidence">Ler no ResearchGate <span aria-hidden="true">↗</span></a>
+        <a class="paper-link" href="https://doi.org/10.5753/jserd.2026.7575">DOI 10.5753/jserd.2026.7575</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame footer-inner">
+      <p><strong>Granulify</strong> · Material complementar à tese de Yan de Lima Justino, CESAR School</p>
+      <a href="#conteudo">Voltar ao início <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how GSM reaches its result using the same fictional scenarios as the Granulify executive overview.">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>GSM, step by step · Granulify</title>
+  <link rel="alternate" hreflang="pt-BR" href="../../calculo/index.html">
+  <link rel="stylesheet" href="../../visual.css">
+  <link rel="stylesheet" href="../../calculo/curso.css">
+  <script defer src="../../idioma.js"></script>
+  <script defer src="../../modelo.js"></script>
+  <script defer src="../../checkout.js"></script>
+  <script defer src="../../calculo/curso.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#trilha">Skip to the walkthrough</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../index.html" aria-label="Granulify home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        granulify<span>.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#referencias">In the dissertation</a>
+        <a class="technical-link" href="../index.html">Executive overview <span aria-hidden="true">↗</span></a>
+        <a class="language-link" data-language href="../../calculo/index.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero course-hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Granularity Saturation Method</p>
+        <h1 id="hero-title">GSM, step<br> by <em>step.</em></h1>
+        <p class="hero-lead">Your team changed the checkout boundaries. Follow the data from the first measurements to a question worth taking to the next architecture review.</p>
+        <a class="action action-orange" href="#dados" data-step>Start with checkout <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="architecture roadmap">
+        <figcaption><span></span> How the classification takes shape</figcaption>
+        <ol>
+          <li><span aria-hidden="true">01</span><div><strong>Compare two periods</strong><small>Metrics and service counts before and after</small></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Summarize what changed</strong><small>Direction and magnitude</small></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Put the result in context</strong><small>History, service count, and classification</small></div></li>
+        </ol>
+      </figure>
+    </section>
+
+    <div id="trilha" class="frame course">
+      <aside class="course-sidebar">
+        <div class="scenario-control requires-js">
+          <fieldset class="scenario-picker course-scenario-picker" aria-describedby="scenario-note">
+            <legend>Checkout scenario</legend>
+            <p class="scenario-type">Split</p>
+            <div class="scenario-options" data-scenarios="favoravel adverso misto pequeno"></div>
+            <p class="scenario-type">Merge</p>
+            <div class="scenario-options scenario-options-single" data-scenarios="consolidacao"></div>
+          </fieldset>
+          <p id="scenario-note">Fictional data. Your choice applies to the whole walkthrough.</p>
+          <p id="scenario-status" class="sr-only" role="status"></p>
+        </div>
+        <nav class="step-nav" aria-label="Walkthrough steps">
+          <div class="nav-head"><strong>The walkthrough</strong><span id="step-progress" class="requires-js"></span></div>
+          <div class="progress-line requires-js" aria-hidden="true"><span></span></div>
+          <ol>
+            <li><a href="#dados" data-step><span>01</span> Compare periods</a></li>
+            <li><a href="#variacoes" data-step><span>02</span> Align changes</a></li>
+            <li><a href="#indicadores" data-step><span>03</span> Summarize indicators</a></li>
+            <li><a href="#escore" data-step><span>04</span> Calculate the score</a></li>
+            <li><a href="#historico" data-step><span>05</span> Check the history</a></li>
+            <li><a href="#regime" data-step><span>06</span> Classify the period</a></li>
+          </ol>
+          <label for="step-select" class="step-mobile requires-js">Go to step <select id="step-select"></select></label>
+        </nav>
+      </aside>
+
+      <div class="steps">
+        <section class="lesson" id="dados" aria-labelledby="dados-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 1 · Inputs</p>
+            <h2 id="dados-title" tabindex="-1">Compare before and after.</h2>
+            <p>Compare the same metrics across two periods and count the services in each. This shows what changed in the measurements and whether the service count rose or fell.</p>
+          </div>
+          <noscript><p class="lesson-note">The checkout measurements are fictional.</p></noscript>
+          <div class="lesson-panel">
+            <h3 id="case-title">Delivery picked up.</h3>
+            <p id="case-story">Orders and payments can now be deployed separately. Delivery improves, but running two services takes more work.</p>
+            <div id="case-count" class="count-flow">
+              <div><span>Before</span><strong>8</strong> services</div>
+              <span aria-hidden="true">→</span>
+              <div><span>After</span><strong>9</strong> services</div>
+            </div>
+            <div id="metric-preview" class="metric-preview">
+              <p><strong>Deployment failure rate</strong><span>20% → 15%</span></p>
+              <p><strong>Test coverage</strong><span>75% → 84%</span></p>
+            </div>
+            <details class="lesson-more requires-js">
+              <summary>See all measurements for this scenario</summary>
+              <div id="all-measures"></div>
+            </details>
+          </div>
+          <p class="lesson-note">In this example, the team knows what changed in checkout. A higher count on its own shows that more services were added than removed.</p>
+          <details class="calculation">
+            <summary>In the dissertation <span>Equation (1) · Service count</span></summary>
+            <div class="calculation-body"><p>ΔN = current service count − previous service count. The inventory's service count is also denoted by CNS.</p></div>
+          </details>
+          <div class="lesson-actions"><a class="action action-orange" href="#variacoes" data-step>Compare the metrics <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="variacoes" aria-labelledby="variacoes-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 2 · Individual metrics</p>
+            <h2 id="variacoes-title" tabindex="-1">Give each change a direction.</h2>
+            <p>Higher test coverage and fewer failures both count as favorable changes. GSM assigns each change a sign based on which direction is favorable for that metric.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Try two metrics</h3>
+            <div class="switches requires-js" aria-label="Selected metric">
+              <button type="button" data-metric="falhas" aria-pressed="true">Deployment failures</button>
+              <button type="button" data-metric="cobertura" aria-pressed="false">Test coverage</button>
+            </div>
+            <div id="variation-view" aria-live="polite">
+              <ol class="operation-flow">
+                <li><span>Before → after</span><strong>20% → 15%</strong></li>
+                <li><span>Relative change</span><strong>Fell 25%</strong></li>
+                <li data-tone="favoravel"><span>GSM signal</span><strong>+25%</strong><small>Fewer failures are favorable</small></li>
+              </ol>
+            </div>
+          </div>
+          <details class="calculation">
+            <summary>In the dissertation <span>Equations (2) and (3) · Change and polarity</span></summary>
+            <div class="calculation-body">
+              <p>Divide the difference by the magnitude of the previous value. Multiply by +1 if an increase is favorable, or by −1 if a decrease is favorable. The calculation uses decimals, so 25% is 0.25.</p>
+              <p>In this setup, a previous value with a magnitude below 0.001 contributes zero. GSM caps the changes between −1.5 and +1.5. Read a zero produced by this safeguard alongside the original measurement.</p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#dados" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="#indicadores" data-step>Group by indicator <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="indicadores" aria-labelledby="indicadores-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 3 · The four indicators</p>
+            <h2 id="indicadores-title" tabindex="-1">Find the middle of each group.</h2>
+            <p>Group metrics by topic. Sort their signed values from lowest to highest and take the middle one. If there are two middle values, average them. This summary is called the <strong>median</strong>.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Explore a group</h3>
+            <div class="switches requires-js" aria-label="Selected indicator">
+              <button type="button" data-dimension="I1" aria-pressed="false">Team</button>
+              <button type="button" data-dimension="I2" aria-pressed="true">Delivery</button>
+              <button type="button" data-dimension="I3" aria-pressed="false">Code</button>
+              <button type="button" data-dimension="I4" aria-pressed="false">Operations</button>
+            </div>
+            <div id="dimension-view" aria-live="polite"><p>For delivery, deployment time improved by 15% and the failure rate improved by 25%. Averaging the two signals gives +20% for Delivery Quality.</p></div>
+          </div>
+          <details class="calculation">
+            <summary>In the dissertation <span>Equation (4) · Median by indicator</span></summary>
+            <div class="calculation-body"><p>Each indicator uses the median of its metrics' direction-aligned changes. The four groups follow the dissertation's structure, using fictional measures chosen for checkout.</p></div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#variacoes" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="#escore" data-step>Build the score <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="escore" aria-labelledby="escore-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 4 · Direction, magnitude, and score</p>
+            <h2 id="escore-title" tabindex="-1">Which direction? How much change?</h2>
+            <p><strong>Net Benefit</strong> summarizes the overall direction. <strong>Total Variation</strong> summarizes the typical size of the change. Compare the same four indicators with and without their signs.</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Read the four indicators two ways</h3>
+            <div class="switches requires-js" aria-label="How to read the indicators">
+              <button type="button" data-index="NB" aria-pressed="true">Direction · keep the signs</button>
+              <button type="button" data-index="TV" aria-pressed="false">Magnitude · ignore the signs</button>
+            </div>
+            <div id="index-view" aria-live="polite"><p>In the initial scenario, Net Benefit and Total Variation are both 10%. The Saturation Score is 0.995.</p></div>
+          </div>
+          <p class="lesson-note">Improvements and declines can cancel out in Net Benefit. Total Variation still shows that the indicators moved. The Saturation Score compares these two views and maps the direction onto a scale from 0 to 1.</p>
+          <details class="calculation">
+            <summary>In the dissertation <span>Equations (5), (6), and (9) · NB, TV, and SS</span></summary>
+            <div class="calculation-body">
+              <p>NB is the median of the four signed indicator values. TV is the median of their magnitudes. To calculate SS, divide NB by TV, cap the ratio between −0.99 and +0.99, then use SS = (capped ratio + 1) ÷ 2.</p>
+              <p>If TV is below 0.001, GSM sets SS to 0.5 as a safeguard. Otherwise, a score of 0.5 indicates zero Net Benefit.</p>
+              <p id="score-trace" class="requires-js"></p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#indicadores" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="#historico" data-step>Check the history <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="historico" aria-labelledby="historico-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 5 · The system's own benchmark</p>
+            <h2 id="historico-title" tabindex="-1">Look at prior periods.</h2>
+            <p>History answers two questions. How much change is enough to proceed? What counts as a high or low score for this system?</p>
+          </div>
+          <div class="lesson-panel">
+            <h3>Build the benchmark</h3>
+            <div class="switches requires-js" aria-label="How to read the history">
+              <button type="button" data-history="piso" aria-pressed="true">1. Evidence floor</button>
+              <button type="button" data-history="faixas" aria-pressed="false">2. Score bands</button>
+            </div>
+            <div id="history-view" aria-live="polite"><p>The five prior periods set an evidence floor of 9%. Four meet the floor and define the score bands. The low band goes up to 0.308. The high band starts at 0.695. These cutoffs are rounded.</p></div>
+          </div>
+          <p class="lesson-note">The period under review does not set its own benchmark. It can enter the history for the next cycle.</p>
+          <details class="calculation">
+            <summary>In the dissertation <span>Equations (10)–(13) · Window, floor, and bands</span></summary>
+            <div class="calculation-body">
+              <p>This example looks back up to 12 transitions and requires at least 3. The floor is the 25th percentile of the ordered magnitudes. Among transitions that meet the floor, the 25th and 75th percentiles of the scores define the bands. Between two values, this example uses the linear interpolation from Appendix C.</p>
+              <p id="history-scores" class="requires-js"></p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#escore" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="#regime" data-step>Classify the result <span aria-hidden="true">→</span></a></div>
+        </section>
+
+        <section class="lesson" id="regime" aria-labelledby="regime-title">
+          <div class="lesson-head">
+            <p class="kicker"><span></span> Step 6 · The result</p>
+            <h2 id="regime-title" tabindex="-1">Follow the questions in order.</h2>
+            <p>Check whether there is enough history, whether the change meets the floor, and whether the service count moved. If you get through all three checks, use the score band to classify the result.</p>
+          </div>
+          <div class="lesson-panel regime-panel">
+            <h3>How GSM classifies this scenario</h3>
+            <div id="regime-view" aria-live="polite"><p>In the initial scenario, there is enough history, the change exceeds the floor, the service count rises, and the score falls in the high band. The result is Efficient Decomposition.</p></div>
+          </div>
+          <div class="try-cases requires-js">
+            <p><strong>Compare scenarios with the same score.</strong> What happens when the metrics barely move? What if the service count falls?</p>
+            <div class="switches">
+              <button type="button" data-case="favoravel">Split with improvement</button>
+              <button type="button" data-case="pequeno">Split with little change</button>
+              <button type="button" data-case="consolidacao">Merge with improvement</button>
+            </div>
+          </div>
+          <p class="lesson-note" id="leitura">Use the result to decide what to investigate. Look at the individual indicators and review the architecture changes before attributing improvements or declines to them.</p>
+          <details class="calculation">
+            <summary>In the dissertation <span>Table 26 · Classification rules</span></summary>
+            <div class="calculation-body">
+              <p>The rule stops as soon as it finds insufficient history, TV below the floor, or an unchanged service count.</p>
+              <ul class="rules">
+                <li>A high score band with more services gives Efficient Decomposition. With fewer services, it gives Efficient Consolidation.</li>
+                <li>A low score band with more services gives Over-Decomposition. With fewer services, it gives Harmful Consolidation.</li>
+                <li>Between the two cutoffs, the result is Empirical Saturation.</li>
+              </ul>
+              <p>The low and high bands include their cutoffs. If the cutoffs coincide and the score equals them, the high band takes precedence.</p>
+            </div>
+          </details>
+          <div class="lesson-actions"><a class="action action-outline" href="#historico" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="../index.html#decisao">Back to the executive overview <span aria-hidden="true">↗</span></a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="referencias">
+    <div class="frame footer-inner">
+      <p><strong>Granulify</strong> · Companion material to Yan de Lima Justino's dissertation, CESAR School<br><a class="paper-link" href="https://www.researchgate.net/publication/415355287_Granulify_Continuous_Microservice_Granularity_Management_with_Saturation_Signals_from_Longitudinal_Industrial_Evidence">Granulify paper on ResearchGate <span aria-hidden="true">↗</span></a></p>
+      <p>Dissertation Section 5.4 · <a href="../appendix-c.html">Explore the Appendix C data <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>
