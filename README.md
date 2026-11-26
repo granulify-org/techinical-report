@@ -9,6 +9,7 @@ O site é publicado pelo GitHub Pages a partir da raiz do branch `main`, em `htt
 - `index.html` abre a apresentação executiva, na raiz do site.
 - `calculo/index.html` abre a trilha do cálculo, no endereço `/calculo/` a partir da raiz do site.
 - `gcs/index.html` abre o simulador GCS, no endereço `/gcs/` a partir da raiz do site.
+- `evolucao/index.html` abre a animação de quatro trajetórias fictícias de nove ciclos, com serviços, equipe, indicadores e sinal de saturação, no endereço `/evolucao/`. Os dados das trajetórias ficam em `evolucao/cenarios.js`. Use `?cenario=saturacao|crescimento|uniao|semefeito` e `?ciclo=N` para abrir num ponto específico.
 - `apendice-c.html` abre o exemplo empírico da tese.
 - `v2/` encaminha links antigos para a apresentação na raiz.
 
@@ -16,6 +17,6 @@ A apresentação e a trilha usam os mesmos cinco cenários fictícios. Os links 
 
 O material com os dados de maio e junho de 2024 da aplicação inicial (T0) está em `apendice-c.html`. As duas leituras se baseiam na Seção 5.4 da tese e usam a interpolação linear do Apêndice C. As operações de `modelo.js` vêm do simulador existente em `output/simulador-apendice-c/src/engine.js`.
 
-A versão em inglês está em `en/`, com a trilha em `en/calculation/` e o exemplo empírico em `en/appendix-c.html`. Os dois idiomas compartilham os mesmos dados, operações e estilos.
+A versão em inglês está em `en/`, com a trilha em `en/calculation/`, a animação em `en/evolution/` e o exemplo empírico em `en/appendix-c.html`. Os dois idiomas compartilham os mesmos dados, operações e estilos.
 
 O GCS também está disponível em `en/gcs/`. A simulação baseia-se nos sete critérios da Seção 5.2 da tese e aplica regras heurísticas explicitadas na página. O inventário é salvo no navegador.

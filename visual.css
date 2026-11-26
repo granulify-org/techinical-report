@@ -318,6 +318,8 @@ section[id] { scroll-margin-top: 18px; }
 }
 .paper-reference h2 { max-width: 53ch; margin: 5px 0 7px; font-size: clamp(1.05rem, 2.1vw, 1.6rem); letter-spacing: -.028em; line-height: 1.2; }
 .paper-reference > div > p:last-child { color: var(--muted); font-size: .84rem; }
+.author-link { color: var(--ink); text-underline-offset: 2px; text-decoration-color: var(--line); }
+.author-link:hover { color: var(--rust); text-decoration-color: currentColor; }
 .paper-actions { display: flex; flex-direction: column; align-items: start; gap: 6px; }
 .paper-link { color: var(--rust); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .paper-actions .paper-link { font-size: .8rem; }
