@@ -189,6 +189,29 @@ html:not(.js) .lesson + .lesson { margin-top: 33px; padding-top: 21px; border-to
 .action-outline:hover { color: var(--rust); border-color: #ad9b8a; }
 .footer-inner a { text-decoration: underline; text-underline-offset: 2px; }
 
+/* Sequência do método GSM (antes na página inicial) */
+.gsm-sequence { padding-block: clamp(34px, 5vw, 58px); }
+.method-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
+.method-grid li { padding: 16px 19px 19px; }
+.method-grid li:first-child { padding-left: 1px; }
+.method-grid li + li { border-left: 1px solid var(--line); }
+.method-grid h3 { font-size: clamp(1.07rem, 2vw, 1.38rem); line-height: 1.07; letter-spacing: -.035em; margin: 9px 0 7px; }
+.method-grid p { color: var(--muted); font-size: .9rem; }
+.method-visual { display: flex; align-items: center; gap: 4px; justify-content: center; min-height: 40px; width: 110px; padding: 5px 8px; color: var(--ink); background: #fff9ef; border: 1px solid #dad1c1; border-radius: 4px; }
+.collect i { width: 8px; height: 8px; border: 1px solid #645d52; border-radius: 1px; }
+.collect i:nth-child(2), .collect i:nth-child(4) { transform: translateY(-3px); }
+.collect span { margin-inline: 3px; font-size: .93rem; }
+.collect b { width: 10px; height: 10px; background: var(--rust); border-radius: 1px; }
+.two-readings { display: grid; width: 110px; gap: 1px; align-content: center; }
+.two-readings > div { display: flex; align-items: center; gap: 4px; font: .73rem var(--mono); }
+.two-readings i { width: 43px; height: 3px; background: linear-gradient(90deg, #c54822 42%, #cec4b7 42% 58%, #388464 58%); }
+.two-readings > div:nth-child(2) i { background: linear-gradient(90deg, #c98642 73%, #ddd5c7 73%); }
+.history-mark { position: relative; justify-content: flex-start; gap: 6px; padding-inline: 15px; }
+.history-mark i { width: 8px; height: 8px; background: #ddd3bf; border-radius: 50%; }
+.history-mark i:nth-child(3), .history-mark i:nth-child(4) { background: #967c58; }
+.history-mark span { width: 9px; height: 9px; border-radius: 50%; border: 1px dashed var(--rust); margin-left: 2px; }
+.method-note { margin: 12px 0 0; color: var(--muted); font-size: .89rem; max-width: 81ch; }
+
 @media (max-width: 800px) {
   .course { grid-template-columns: minmax(190px, 220px) minmax(0, 1fr); }
   .ordered-values li { padding-inline: 5px; }
@@ -204,6 +227,10 @@ html:not(.js) .lesson + .lesson { margin-top: 33px; padding-top: 21px; border-to
   .lesson-head { margin-bottom: 10px; }
 }
 @media (max-width: 600px) {
+  .method-grid { grid-template-columns: minmax(0, 1fr); }
+  .method-grid li, .method-grid li:first-child { padding: 12px 0; }
+  .method-grid li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .gsm-sequence { padding-block: 27px; }
   .measure-table { font-size: .78rem; }
   .measure-metric { width: 43%; }
   .measure-difference { width: 23%; }
