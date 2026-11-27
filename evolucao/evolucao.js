@@ -1,6 +1,6 @@
 'use strict';
 
-// Animação das trajetórias de cenarios.js.
+// Animação das trajetórias de cenarios.js (fictícias) e reais.js (dados da tese).
 // NB, TV, SS, piso, faixas e regime são calculados com as operações de ../modelo.js.
 // Os textos seguem o idioma da página (GSMText, em ../idioma.js).
 const Evolucao = (() => {
@@ -32,6 +32,10 @@ const Evolucao = (() => {
       'The service count did not change. The metrics moved, but there is no split or merge to assess.'),
     DE: t('Mais serviços e escore na faixa alta. Dividir compensou neste ciclo.',
       'More services and a score in the high band. Splitting paid off this cycle.'),
+    EG: t('A contagem não mudou, mas o escore ficou na faixa alta. Na reaplicação, isso é estável/ganho: os indicadores melhoraram sem divisão nem união.',
+      'The count did not change, but the score landed in the high band. In the reapplication, that is stable/gain: the indicators improved with no split or merge.'),
+    EP: t('A contagem não mudou, mas o escore ficou na faixa baixa. Na reaplicação, isso é estável/perda: os indicadores pioraram sem divisão nem união.',
+      'The count did not change, but the score landed in the low band. In the reapplication, that is stable/loss: the indicators got worse with no split or merge.'),
     SD: t('Mais serviços e escore na faixa baixa. A divisão piorou o sistema.',
       'More services and a score in the low band. The split made the system worse.'),
     CE: t('Menos serviços e escore na faixa alta. Unir compensou neste ciclo.',
@@ -46,13 +50,21 @@ const Evolucao = (() => {
   })[regime];
 
   // Monta a sequência de ciclos de uma trajetória, com serviços, equipe e leitura do GSM.
-  function build({ start, steps }) {
+  // Trajetórias reais trazem só a contagem (`count`): os serviços viram identificadores sem nome.
+  function build({ start, steps, config: own }) {
+    const settings = { ...config, ...own };
     const cycles = [{ index: 0, ...start }];
     const history = [];
     steps.forEach((step, i) => {
       const previous = cycles[i];
       let services = [...previous.services];
-      if (step.change) {
+      let change = step.change;
+      if (step.count !== undefined) {
+        services = Array.from({ length: step.count }, (_, n) => `s${n + 1}`);
+        const added = services.filter(id => !previous.services.includes(id));
+        const removed = previous.services.filter(id => !services.includes(id));
+        change = added.length || removed.length ? { from: removed, to: added } : undefined;
+      } else if (step.change) {
         const at = services.indexOf(step.change.from[0]);
         services = services.filter(name => !step.change.from.includes(name));
         services.splice(at, 0, ...step.change.to);
@@ -60,24 +72,25 @@ const Evolucao = (() => {
 
       const NB = GSM.median(step.values);
       const TV = GSM.median(step.values.map(Math.abs));
-      const { SS } = GSM.score(NB, TV, config);
-      const window = history.slice(-config.calibration_window);
+      const { SS } = GSM.score(NB, TV, settings);
+      const window = history.slice(-settings.calibration_window);
       let tau = null, q25 = null, q75 = null;
-      if (window.length >= config.minimum_calibration_periods) {
+      if (window.length >= settings.minimum_calibration_periods) {
         tau = GSM.quantileTrace(window.map(row => row.TV), .25).value;
         const scores = window.filter(row => row.TV >= tau).map(row => row.SS);
         q25 = GSM.quantileTrace(scores, .25).value;
         q75 = GSM.quantileTrace(scores, .75).value;
       }
       const delta = services.length - previous.services.length;
-      const regime = GSM.classify({ TV, SS, tau, q25, q75, delta, historyCount: window.length }, config);
-      cycles.push({ index: i + 1, ...step, services, NB, TV, SS, tau, q25, q75, delta, historyCount: window.length, regime });
+      const regime = GSM.classify({ TV, SS, tau, q25, q75, delta, historyCount: window.length }, settings);
+      cycles.push({ index: i + 1, ...step, change, services, NB, TV, SS, tau, q25, q75, delta, historyCount: window.length, regime });
       history.push({ TV, SS });
     });
     return cycles;
   }
 
-  const scenarios = Object.fromEntries(Object.entries(Cenarios).map(([key, scenario]) => [key, { ...scenario, cycles: build(scenario) }]));
+  const sources = { ...Cenarios, ...(typeof CenariosReais === 'undefined' ? {} : CenariosReais) };
+  const scenarios = Object.fromEntries(Object.entries(sources).map(([key, scenario]) => [key, { group: 'ficticio', ...scenario, cycles: build(scenario) }]));
   const names = Object.fromEntries(Object.entries(GSM.names).map(([id, name]) => [id, GSMText.regime(id, name)]));
   return { scenarios, indicators, regimeCopy, names, service, minimum: config.minimum_calibration_periods };
 })();
@@ -86,18 +99,28 @@ const Evolucao = (() => {
   const { t, locale, setLanguageParams } = GSMText;
   const { scenarios, indicators, regimeCopy, names, service, minimum } = Evolucao;
   const $ = selector => document.querySelector(selector);
-  const all = Object.values(scenarios).flatMap(scenario => scenario.cycles);
-  const steps = all.filter(cycle => cycle.index > 0);
-  // Escalas comuns às trajetórias, para que a comparação entre elas seja justa.
-  const maxServices = Math.max(...all.map(cycle => cycle.services.length));
-  const maxRatio = Math.max(...all.map(cycle => cycle.team / cycle.services.length));
-  const barLimit = Math.max(...steps.flatMap(cycle => cycle.values.map(Math.abs)));
-  const tvLimit = Math.max(...steps.map(cycle => cycle.TV)) * 1.15;
+  // Escalas comuns às trajetórias fictícias, para que a comparação entre elas seja justa.
+  // Cada trajetória real tem a sua escala: T1 chega a 116 serviços, T2 a 18.
+  function scalesFor(scenario) {
+    const pool = scenario.group === 'real' ? [scenario] : Object.values(scenarios).filter(item => item.group !== 'real');
+    const all = pool.flatMap(item => item.cycles);
+    const steps = all.filter(cycle => cycle.index > 0);
+    return {
+      maxServices: Math.max(...all.map(cycle => cycle.services.length)),
+      maxRatio: Math.max(...all.map(cycle => cycle.team / cycle.services.length)),
+      barLimit: Math.max(...steps.flatMap(cycle => cycle.values.map(Math.abs))) || 1,
+      tvLimit: (Math.max(...steps.map(cycle => cycle.TV)) || 1) * 1.15
+    };
+  }
+  let maxServices, maxRatio, barLimit, tvLimit;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const score = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-  const percent = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${decimal.format(Math.abs(value) * 100)}%`;
-  const tone = regime => ['DE', 'CE'].includes(regime) ? 'favoravel' : ['SD', 'CP'].includes(regime) ? 'adverso' : regime === 'SAT' ? 'saturacao' : 'neutro';
+  const percent = value => {
+    const shown = Math.round(value * 1000) / 10; // arredonda antes do sinal, para não exibir −0,0%
+    return `${shown > 0 ? '+' : shown < 0 ? '−' : ''}${decimal.format(Math.abs(shown))}%`;
+  };
+  const tone = regime => ['DE', 'CE', 'EG'].includes(regime) ? 'favoravel' : ['SD', 'CP', 'EP'].includes(regime) ? 'adverso' : regime === 'SAT' ? 'saturacao' : 'neutro';
   const waiting = [t('Aguardando o primeiro ciclo', 'Waiting for the first cycle'), t('Aperte Reproduzir ou avance um ciclo.', 'Press Play or step forward one cycle.')];
 
   let key = Object.keys(scenarios)[0];
@@ -110,18 +133,30 @@ const Evolucao = (() => {
   const later = (fn, ms) => { if (reduceMotion) fn(); else pending.push(setTimeout(fn, ms)); };
   const cancel = () => { pending.forEach(clearTimeout); pending = []; };
 
-  // Seletor de trajetória.
-  $('#scenario-options').innerHTML = Object.entries(scenarios).map(([value, scenario]) => `
-    <label><input type="radio" name="trajetoria" value="${value}"><span class="picker-body"><small>${scenario.kind}</small><strong>${scenario.label}</strong></span></label>`).join('');
+  // Seletor de trajetória, em dois grupos: fictícias e dados da tese.
+  const groups = [
+    ['ficticio', t('Trajetórias fictícias · nove ciclos', 'Fictional trajectories · nine cycles')],
+    ['real', t('Dados reais da tese · um ciclo por mês', 'Real thesis data · one cycle per month')]
+  ];
+  $('#scenario-options').innerHTML = groups.map(([group, title]) => {
+    const items = Object.entries(scenarios).filter(([, scenario]) => scenario.group === group);
+    return items.length ? `<div class="evo-group"><p class="evo-group-title">${title}</p><div class="evo-options">${items.map(([value, scenario]) => `
+      <label><input type="radio" name="trajetoria" value="${value}"><span class="picker-body"><small>${scenario.kind}</small><strong>${scenario.label}</strong></span></label>`).join('')}</div></div>` : '';
+  }).join('');
   const choices = [...document.querySelectorAll('input[name="trajetoria"]')];
 
   // Monta a linha do tempo e os gráficos dos indicadores da trajetória escolhida.
+  const unit = () => scenarios[key].unit ?? t('Ciclo', 'Cycle');
+  const units = () => scenarios[key].group === 'real' ? t('meses', 'months') : t('ciclos', 'cycles');
+
   function buildStage() {
+    ({ maxServices, maxRatio, barLimit, tvLimit } = scalesFor(scenarios[key]));
+    $('#services').classList.toggle('dense', scenarios[key].group === 'real');
     $('#timeline').style.setProperty('--n', cycles.length);
     $('#timeline').innerHTML = cycles.map(cycle => `
-      <li><button type="button" data-cycle="${cycle.index}" aria-label="${t('Ciclo', 'Cycle')} ${cycle.index}, ${cycle.services.length} ${t('serviços', 'services')}${cycle.regime ? ', ' + names[cycle.regime] : ''}">
+      <li><button type="button" data-cycle="${cycle.index}" aria-label="${cycle.label ?? `${unit()} ${cycle.index}`}, ${cycle.services.length} ${t('serviços', 'services')}${cycle.regime ? ', ' + names[cycle.regime] : ''}">
         <span class="tl-bar" style="--h: ${cycle.services.length / maxServices}"><b>${cycle.services.length}</b></span>
-        <span class="tl-label">C${cycle.index}</span>
+        <span class="tl-label">${cycle.tick ?? `C${cycle.index}`}</span>
       </button></li>`).join('');
     timelineButtons = [...document.querySelectorAll('#timeline button')];
     timelineButtons.forEach((button, i) => button.addEventListener('click', () => { setPlaying(false); show(i, i === current + 1); }));
@@ -144,7 +179,8 @@ const Evolucao = (() => {
     const list = $('#services');
     const before = new Map([...list.children].map(el => [el.dataset.name, el.getBoundingClientRect()]));
     const born = animate && cycle.change ? cycle.change.to.filter(name => !before.has(name) || cycle.change.from.includes(name)) : [];
-    list.innerHTML = cycle.services.map(name => `<li data-name="${name}" class="${born.includes(name) ? 'born' : ''}">${service(name)}</li>`).join('');
+    const dense = scenarios[key].group === 'real';
+    list.innerHTML = cycle.services.map(name => `<li data-name="${name}" class="${born.includes(name) ? 'born' : ''}">${dense ? '' : service(name)}</li>`).join('');
     if (!animate || reduceMotion) return;
     for (const el of list.children) {
       const old = before.get(el.dataset.name);
@@ -212,9 +248,9 @@ const Evolucao = (() => {
       const done = Math.min(cycle.historyCount, minimum);
       const low = score.format(cycle.q25 ?? 0), high = score.format(cycle.q75 ?? 0);
       $('#ruler-note').innerHTML = ready
-        ? t(`Faixa baixa até <b>${low}</b> · faixa alta a partir de <b>${high}</b>. Os pontos cinza são os ciclos anteriores.`,
-          `Low band up to <b>${low}</b> · high band from <b>${high}</b>. The gray dots are the prior cycles.`)
-        : t(`Montando a régua: <b>${done} de ${minimum}</b> ciclos anteriores.`, `Building the yardstick: <b>${done} of ${minimum}</b> prior cycles.`);
+        ? t(`Faixa baixa até <b>${low}</b> · faixa alta a partir de <b>${high}</b>. Os pontos cinza são os ${units()} anteriores.`,
+          `Low band up to <b>${low}</b> · high band from <b>${high}</b>. The gray dots are the prior ${units()}.`)
+        : t(`Montando a régua: <b>${done} de ${minimum}</b> ${units()} anteriores.`, `Building the yardstick: <b>${done} of ${minimum}</b> prior ${units()}.`);
     }
 
     const tvBar = $('#tv-bar'), tau = $('#tau-mark');
@@ -271,9 +307,10 @@ const Evolucao = (() => {
   }
 
   function storyLabel(cycle, index) {
-    if (index === 0) return t('Ciclo 0 · Ponto de partida', 'Cycle 0 · Starting point');
+    const name = cycle.label ?? `${unit()} ${index}`;
+    if (index === 0) return `${name} · ${t('Ponto de partida', 'Starting point')}`;
     const kind = cycle.delta > 0 ? t('Divisão', 'Split') : cycle.delta < 0 ? t('União', 'Merge') : t('Sem mudança na contagem', 'No change in count');
-    return `${t('Ciclo', 'Cycle')} ${index} · ${kind} · ${cycles[index - 1].services.length} → ${cycle.services.length} ${t('serviços', 'services')}`;
+    return `${name} · ${kind} · ${cycles[index - 1].services.length} → ${cycle.services.length} ${t('serviços', 'services')}`;
   }
 
   function syncParams() {
@@ -291,7 +328,7 @@ const Evolucao = (() => {
     const stepForward = animate && index === current + 1;
     current = index;
 
-    $('#progress').textContent = t(`Ciclo ${index} de ${last}`, `Cycle ${index} of ${last}`);
+    $('#progress').textContent = t(`${unit()} ${index} de ${last}`, `${unit()} ${index} of ${last}`);
     $('#prev').disabled = index === 0;
     $('#next').disabled = index === last;
     $('#story-label').textContent = storyLabel(cycle, index);

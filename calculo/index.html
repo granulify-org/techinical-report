@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aprenda como o método GSM chega ao resultado usando os mesmos cenários fictícios da apresentação executiva do Granulify.">
+  <meta name="description" content="Aprenda como o método GSM chega ao resultado com os cenários fictícios do checkout e com os dados mensais reais das equipes da tese.">
   <meta name="theme-color" content="#f6f3ec">
   <title>GSM, passo a passo · Granulify</title>
   <link rel="alternate" hreflang="en" href="../en/calculation/index.html">
@@ -12,6 +12,8 @@
   <script defer src="../idioma.js"></script>
   <script defer src="../modelo.js"></script>
   <script defer src="../checkout.js"></script>
+  <script defer src="./dados-reais.js"></script>
+  <script defer src="./reais.js"></script>
   <script defer src="./curso.js"></script>
 </head>
 <body>
@@ -75,14 +77,26 @@
     <div id="trilha" class="frame course">
       <aside class="course-sidebar">
         <div class="scenario-control requires-js">
-          <fieldset class="scenario-picker course-scenario-picker" aria-describedby="scenario-note">
+          <div class="switches source-switch" role="group" aria-label="Origem dos dados">
+            <button type="button" data-source="checkout" aria-pressed="true">Checkout fictício</button>
+            <button type="button" data-source="real" aria-pressed="false">Dados da tese</button>
+          </div>
+          <fieldset class="scenario-picker course-scenario-picker" data-only="checkout" aria-describedby="scenario-note">
             <legend>Cenário do checkout</legend>
             <p class="scenario-type">Divisão</p>
             <div class="scenario-options" data-scenarios="favoravel adverso misto pequeno"></div>
             <p class="scenario-type">União</p>
             <div class="scenario-options scenario-options-single" data-scenarios="consolidacao"></div>
           </fieldset>
-          <p id="scenario-note">Dados fictícios. A escolha vale para toda a trilha.</p>
+          <fieldset class="scenario-picker course-scenario-picker real-picker" data-only="real" aria-describedby="real-note" hidden>
+            <legend>Equipe e mês avaliado</legend>
+            <p class="scenario-type">Equipe</p>
+            <div class="scenario-options team-options" data-teams></div>
+            <p class="scenario-type">Mês</p>
+            <div data-months></div>
+          </fieldset>
+          <p id="scenario-note" data-only="checkout">Dados fictícios. A escolha vale para toda a trilha.</p>
+          <p id="real-note" data-only="real" hidden>Séries mensais das equipes da tese, as mesmas da Tabela 28 (T0) e da Tabela 31 (T1 e T2). A escolha vale para toda a trilha.</p>
           <p id="scenario-status" class="sr-only" role="status"></p>
         </div>
         <nav class="step-nav" aria-label="Etapas da trilha">
@@ -125,7 +139,8 @@
               <div id="all-measures"></div>
             </details>
           </div>
-          <p class="lesson-note">Neste exemplo, a equipe conhece a mudança feita no checkout. Uma contagem maior, por si só, mostra que entraram mais serviços do que saíram.</p>
+          <p class="lesson-note" data-only="checkout">Neste exemplo, a equipe conhece a mudança feita no checkout. Uma contagem maior, por si só, mostra que entraram mais serviços do que saíram.</p>
+          <p class="lesson-note" data-only="real" hidden>A contagem vem do inventário de serviços (CNS) de cada mês. Ela mostra o saldo entre serviços que entraram e saíram, não quais fronteiras mudaram.</p>
           <details class="calculation">
             <summary>Na tese <span>Equação (1) · Contagem de serviços</span></summary>
             <div class="calculation-body"><p>ΔN = contagem do período atual − contagem anterior. A contagem registrada no inventário também aparece com a sigla CNS.</p></div>
@@ -181,7 +196,7 @@
           </div>
           <details class="calculation">
             <summary>Na tese <span>Equação (4) · Mediana por indicador</span></summary>
-            <div class="calculation-body"><p>Cada indicador usa a mediana das variações orientadas de suas métricas. Os quatro grupos deste exercício seguem a estrutura da tese e usam medidas fictícias escolhidas para o checkout.</p></div>
+            <div class="calculation-body"><p>Cada indicador usa a mediana das variações orientadas de suas métricas.</p><p data-only="checkout">Os quatro grupos deste exercício seguem a estrutura da tese e usam medidas fictícias escolhidas para o checkout.</p><p data-only="real" hidden>Nos dados da tese, cada equipe usa a composição registrada na sua aplicação. Em T1, o grupo de código tem quatro métricas, então a mediana é a média dos dois valores centrais.</p></div>
           </details>
           <div class="lesson-actions"><a class="action action-outline" href="#variacoes" data-step><span aria-hidden="true">←</span> Anterior</a><a class="action action-orange" href="#escore" data-step>Construir o escore <span aria-hidden="true">→</span></a></div>
         </section>
@@ -247,12 +262,20 @@
             <h3>A leitura deste cenário</h3>
             <div id="regime-view" aria-live="polite"><p>No cenário inicial, o histórico é suficiente, a intensidade passa do piso, a contagem sobe e o escore fica na faixa alta. O resultado é decomposição eficiente.</p></div>
           </div>
-          <div class="try-cases requires-js">
+          <div class="try-cases requires-js" data-only="checkout">
             <p><strong>Compare cenários com o mesmo escore.</strong> O que acontece quando quase nada muda nas métricas? E quando cai a contagem?</p>
             <div class="switches">
               <button type="button" data-case="favoravel">Divisão com melhora</button>
               <button type="button" data-case="pequeno">Divisão com pouca variação</button>
               <button type="button" data-case="consolidacao">União com melhora</button>
+            </div>
+          </div>
+          <div class="try-cases requires-js" data-only="real" hidden>
+            <p><strong>Compare meses em que a contagem ficou igual.</strong> A aplicação inicial (T0) para em “sem mudança”. A reaplicação (T1 e T2) ainda usa a faixa do escore para separar ganho e perda.</p>
+            <div class="switches">
+              <button type="button" data-case="t0-202405">T0 · Mai/24</button>
+              <button type="button" data-case="t2-202512">T2 · Dez/25</button>
+              <button type="button" data-case="t2-202605">T2 · Mai/26</button>
             </div>
           </div>
           <p class="lesson-note" id="leitura">Use o resultado para decidir o que investigar. Abra os indicadores e verifique as alterações feitas na arquitetura antes de atribuir a elas a melhora ou a piora.</p>

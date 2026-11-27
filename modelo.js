@@ -17,7 +17,7 @@ const GSM = (() => {
     KCOST: { name: 'Custo de infraestrutura', unit: 'mil US$/mês', polarity: -1 },
     HRISK: { name: 'Mudanças de alto risco', unit: '%', polarity: -1 }
   };
-  const names = { HIST: 'Histórico insuficiente', BE: 'Baixa evidência', SM: 'Sem mudança', DE: 'Decomposição eficiente', SD: 'Sobredecomposição', CE: 'Consolidação eficiente', CP: 'Consolidação prejudicial', SAT: 'Saturação empírica' };
+  const names = { HIST: 'Histórico insuficiente', BE: 'Baixa evidência', SM: 'Sem mudança', EG: 'Estável/ganho', EP: 'Estável/perda', DE: 'Decomposição eficiente', SD: 'Sobredecomposição', CE: 'Consolidação eficiente', CP: 'Consolidação prejudicial', SAT: 'Saturação empírica' };
 
   function median(values) {
     if (!values.length || values.some(x => !Number.isFinite(x))) throw new Error('Mediana exige valores finitos.');
@@ -53,7 +53,12 @@ const GSM = (() => {
   function classify(row, config) {
     if (row.historyCount < config.minimum_calibration_periods) return 'HIST';
     if (row.TV < row.tau) return 'BE';
-    if (row.delta === 0) return 'SM';
+    if (row.delta === 0) {
+      // Na reaplicação (T1/T2), a contagem constante ainda separa ganho e perda pela faixa do escore.
+      if (config.stable_bands && row.SS >= row.q75) return 'EG';
+      if (config.stable_bands && row.SS <= row.q25) return 'EP';
+      return 'SM';
+    }
     if (row.SS >= row.q75) return row.delta > 0 ? 'DE' : 'CE';
     if (row.SS <= row.q25) return row.delta > 0 ? 'SD' : 'CP';
     return 'SAT';

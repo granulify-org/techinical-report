@@ -1,0 +1,47 @@
+{
+  "schema": {
+    "config": {
+      "clipping_limit": 1.5,
+      "zero_threshold": 0.001,
+      "variation_threshold": 0.001,
+      "efficiency_limit": 0.99,
+      "pareto_cost_metric": "OP_TC",
+      "calibration_window": 12,
+      "minimum_calibration_periods": 3
+    },
+    "dimensions": {
+      "Developmental": {
+        "DEV_TMS": "negative",
+        "DEV_SPD": "negative",
+        "DEV_EFV": "positive"
+      },
+      "Deployment": {
+        "DEP_CHURN": "negative",
+        "DEP_CFR":   "negative"
+      },
+      "Code Quality": {
+        "CODE_COV": "positive",
+        "CODE_SMK": "negative",
+        "CODE_CYC": "negative"
+      },
+      "Operational": {
+        "OP_TC": "negative",
+        "OP_TB": "negative"
+      }
+    }
+  },
+  "rows": [
+    { "PERIOD": "202506", "NS":  0, "CNS":  1, "metrics": { "DEV_TMS": 7, "DEV_SPD": 0, "DEV_EFV": 0.990, "OP_TC": 385.18, "OP_TB":   0, "DEP_CHURN":  0, "DEP_CFR":  0.0, "CODE_COV":  0.000, "CODE_SMK": 0.000, "CODE_CYC":  0.000, "CODE_VUL": 0.000, "CODE_LOC": 0.000 } },
+    { "PERIOD": "202507", "NS":  0, "CNS":  1, "metrics": { "DEV_TMS": 8, "DEV_SPD": 0, "DEV_EFV": 0.974, "OP_TC": 382.86, "OP_TB":   0, "DEP_CHURN":  0, "DEP_CFR":  0.0, "CODE_COV":  0.000, "CODE_SMK": 0.000, "CODE_CYC":  0.000, "CODE_VUL": 0.000, "CODE_LOC": 0.000 } },
+    { "PERIOD": "202508", "NS": 12, "CNS": 13, "metrics": { "DEV_TMS": 8, "DEV_SPD": 1, "DEV_EFV": 0.978, "OP_TC": 407.13, "OP_TB":   0, "DEP_CHURN":  0, "DEP_CFR":  0.0, "CODE_COV": 82.817, "CODE_SMK": 5.607, "CODE_CYC": 36.715, "CODE_VUL": 0.149, "CODE_LOC": 1.550 } },
+    { "PERIOD": "202509", "NS":  4, "CNS": 17, "metrics": { "DEV_TMS": 8, "DEV_SPD": 2, "DEV_EFV": 0.996, "OP_TC": 516.27, "OP_TB":   0, "DEP_CHURN": 10, "DEP_CFR":  1.0, "CODE_COV": 87.267, "CODE_SMK": 3.996, "CODE_CYC": 41.242, "CODE_VUL": 0.111, "CODE_LOC": 1.689 } },
+    { "PERIOD": "202510", "NS":  0, "CNS": 17, "metrics": { "DEV_TMS": 8, "DEV_SPD": 2, "DEV_EFV": 0.918, "OP_TC": 524.90, "OP_TB":   3, "DEP_CHURN":  7, "DEP_CFR":  1.0, "CODE_COV": 87.769, "CODE_SMK": 4.974, "CODE_CYC": 44.779, "CODE_VUL": 0.118, "CODE_LOC": 1.502 } },
+    { "PERIOD": "202511", "NS":  1, "CNS": 18, "metrics": { "DEV_TMS": 7, "DEV_SPD": 2, "DEV_EFV": 1.000, "OP_TC": 516.23, "OP_TB": 127, "DEP_CHURN":  5, "DEP_CFR":  1.0, "CODE_COV": 87.863, "CODE_SMK": 5.413, "CODE_CYC": 45.676, "CODE_VUL": 0.119, "CODE_LOC": 1.489 } },
+    { "PERIOD": "202512", "NS":  0, "CNS": 18, "metrics": { "DEV_TMS": 8, "DEV_SPD": 2, "DEV_EFV": 0.883, "OP_TC": 595.04, "OP_TB":  85, "DEP_CHURN":  5, "DEP_CFR":  3.0, "CODE_COV": 87.838, "CODE_SMK": 5.342, "CODE_CYC": 45.780, "CODE_VUL": 0.117, "CODE_LOC": 1.509 } },
+    { "PERIOD": "202601", "NS":  0, "CNS": 18, "metrics": { "DEV_TMS": 8, "DEV_SPD": 2, "DEV_EFV": 0.893, "OP_TC": 603.24, "OP_TB":   8, "DEP_CHURN":  7, "DEP_CFR":  2.0, "CODE_COV": 87.875, "CODE_SMK": 5.541, "CODE_CYC": 46.029, "CODE_VUL": 0.116, "CODE_LOC": 1.518 } },
+    { "PERIOD": "202602", "NS":  0, "CNS": 18, "metrics": { "DEV_TMS": 8, "DEV_SPD": 2, "DEV_EFV": 1.000, "OP_TC": 543.48, "OP_TB":  56, "DEP_CHURN":  1, "DEP_CFR":  0.0, "CODE_COV": 89.263, "CODE_SMK": 3.921, "CODE_CYC": 48.568, "CODE_VUL": 0.123, "CODE_LOC": 1.530 } },
+    { "PERIOD": "202603", "NS": -1, "CNS": 17, "metrics": { "DEV_TMS": 7, "DEV_SPD": 2, "DEV_EFV": 1.000, "OP_TC": 590.10, "OP_TB":   0, "DEP_CHURN":  3, "DEP_CFR":  3.0, "CODE_COV": 89.375, "CODE_SMK": 3.615, "CODE_CYC": 48.933, "CODE_VUL": 0.117, "CODE_LOC": 1.608 } },
+    { "PERIOD": "202604", "NS":  0, "CNS": 17, "metrics": { "DEV_TMS": 6, "DEV_SPD": 2, "DEV_EFV": 1.000, "OP_TC": 602.69, "OP_TB":  47, "DEP_CHURN":  8, "DEP_CFR":  0.0, "CODE_COV": 88.456, "CODE_SMK": 3.884, "CODE_CYC": 47.592, "CODE_VUL": 0.113, "CODE_LOC": 1.657 } },
+    { "PERIOD": "202605", "NS":  0, "CNS": 17, "metrics": { "DEV_TMS": 6, "DEV_SPD": 2, "DEV_EFV": 0.980, "OP_TC": 608.71, "OP_TB":   0, "DEP_CHURN":  0, "DEP_CFR":  1.0, "CODE_COV": 88.456, "CODE_SMK": 3.884, "CODE_CYC": 47.592, "CODE_VUL": 0.113, "CODE_LOC": 1.657 } }
+  ]
+}

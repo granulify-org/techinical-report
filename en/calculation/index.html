@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how GSM reaches its result using the same fictional scenarios as the Granulify executive overview.">
+  <meta name="description" content="Learn how GSM reaches its result with the fictional checkout scenarios and with the real monthly data from the thesis teams.">
   <meta name="theme-color" content="#f6f3ec">
   <title>GSM, step by step · Granulify</title>
   <link rel="alternate" hreflang="pt-BR" href="../../calculo/index.html">
@@ -12,6 +12,8 @@
   <script defer src="../../idioma.js"></script>
   <script defer src="../../modelo.js"></script>
   <script defer src="../../checkout.js"></script>
+  <script defer src="../../calculo/dados-reais.js"></script>
+  <script defer src="../../calculo/reais.js"></script>
   <script defer src="../../calculo/curso.js"></script>
 </head>
 <body>
@@ -75,14 +77,26 @@
     <div id="trilha" class="frame course">
       <aside class="course-sidebar">
         <div class="scenario-control requires-js">
-          <fieldset class="scenario-picker course-scenario-picker" aria-describedby="scenario-note">
+          <div class="switches source-switch" role="group" aria-label="Data source">
+            <button type="button" data-source="checkout" aria-pressed="true">Fictional checkout</button>
+            <button type="button" data-source="real" aria-pressed="false">Thesis data</button>
+          </div>
+          <fieldset class="scenario-picker course-scenario-picker" data-only="checkout" aria-describedby="scenario-note">
             <legend>Checkout scenario</legend>
             <p class="scenario-type">Split</p>
             <div class="scenario-options" data-scenarios="favoravel adverso misto pequeno"></div>
             <p class="scenario-type">Merge</p>
             <div class="scenario-options scenario-options-single" data-scenarios="consolidacao"></div>
           </fieldset>
-          <p id="scenario-note">Fictional data. Your choice applies to the whole walkthrough.</p>
+          <fieldset class="scenario-picker course-scenario-picker real-picker" data-only="real" aria-describedby="real-note" hidden>
+            <legend>Team and month</legend>
+            <p class="scenario-type">Team</p>
+            <div class="scenario-options team-options" data-teams></div>
+            <p class="scenario-type">Month</p>
+            <div data-months></div>
+          </fieldset>
+          <p id="scenario-note" data-only="checkout">Fictional data. Your choice applies to the whole walkthrough.</p>
+          <p id="real-note" data-only="real" hidden>Monthly series from the thesis teams, the same as in Table 28 (T0) and Table 31 (T1 and T2). Your choice applies to the whole walkthrough.</p>
           <p id="scenario-status" class="sr-only" role="status"></p>
         </div>
         <nav class="step-nav" aria-label="Walkthrough steps">
@@ -125,7 +139,8 @@
               <div id="all-measures"></div>
             </details>
           </div>
-          <p class="lesson-note">In this example, the team knows what changed in checkout. A higher count on its own shows that more services were added than removed.</p>
+          <p class="lesson-note" data-only="checkout">In this example, the team knows what changed in checkout. A higher count on its own shows that more services were added than removed.</p>
+          <p class="lesson-note" data-only="real" hidden>The count comes from each month's service inventory (CNS). It shows the balance of services added and removed, not which boundaries changed.</p>
           <details class="calculation">
             <summary>In the dissertation <span>Equation (1) · Service count</span></summary>
             <div class="calculation-body"><p>ΔN = current service count − previous service count. The inventory's service count is also denoted by CNS.</p></div>
@@ -181,7 +196,7 @@
           </div>
           <details class="calculation">
             <summary>In the dissertation <span>Equation (4) · Median by indicator</span></summary>
-            <div class="calculation-body"><p>Each indicator uses the median of its metrics' direction-aligned changes. The four groups follow the dissertation's structure, using fictional measures chosen for checkout.</p></div>
+            <div class="calculation-body"><p>Each indicator uses the median of its metrics' direction-aligned changes.</p><p data-only="checkout">The four groups follow the dissertation's structure, using fictional measures chosen for checkout.</p><p data-only="real" hidden>In the thesis data, each team uses the composition recorded in its application. In T1, the code group has four metrics, so the median is the average of the two middle values.</p></div>
           </details>
           <div class="lesson-actions"><a class="action action-outline" href="#variacoes" data-step><span aria-hidden="true">←</span> Previous</a><a class="action action-orange" href="#escore" data-step>Build the score <span aria-hidden="true">→</span></a></div>
         </section>
@@ -247,12 +262,20 @@
             <h3>How GSM classifies this scenario</h3>
             <div id="regime-view" aria-live="polite"><p>In the initial scenario, there is enough history, the change exceeds the floor, the service count rises, and the score falls in the high band. The result is Efficient Decomposition.</p></div>
           </div>
-          <div class="try-cases requires-js">
+          <div class="try-cases requires-js" data-only="checkout">
             <p><strong>Compare scenarios with the same score.</strong> What happens when the metrics barely move? What if the service count falls?</p>
             <div class="switches">
               <button type="button" data-case="favoravel">Split with improvement</button>
               <button type="button" data-case="pequeno">Split with little change</button>
               <button type="button" data-case="consolidacao">Merge with improvement</button>
+            </div>
+          </div>
+          <div class="try-cases requires-js" data-only="real" hidden>
+            <p><strong>Compare months when the count held steady.</strong> The initial application (T0) stops at “No Change.” The reapplication (T1 and T2) still uses the score band to separate gain from loss.</p>
+            <div class="switches">
+              <button type="button" data-case="t0-202405">T0 · May/24</button>
+              <button type="button" data-case="t2-202512">T2 · Dec/25</button>
+              <button type="button" data-case="t2-202605">T2 · May/26</button>
             </div>
           </div>
           <p class="lesson-note" id="leitura">Use the result to decide what to investigate. Look at the individual indicators and review the architecture changes before attributing improvements or declines to them.</p>

@@ -5,7 +5,7 @@ const GSMText = (() => {
   const t = (pt, en) => english ? en : pt;
   const dimensions = { I1: 'Team Efficiency', I2: 'Delivery Quality', I3: 'Code Technical Health', I4: 'Operational Risk' };
   const regimes = {
-    HIST: 'Insufficient Calibration History', BE: 'Low Evidence', SM: 'No Change',
+    HIST: 'Insufficient Calibration History', BE: 'Low Evidence', SM: 'No Change', EG: 'Stable/Gain', EP: 'Stable/Loss',
     DE: 'Efficient Decomposition', SD: 'Over-Decomposition', CE: 'Efficient Consolidation',
     CP: 'Harmful Consolidation', SAT: 'Empirical Saturation'
   };

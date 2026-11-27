@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An animated fictional scenario: how services, team, indicators, and GSM saturation signals evolve cycle by cycle.">
+  <meta name="description" content="An animation of fictional scenarios and real thesis data: how services, team, indicators, and GSM saturation signals evolve cycle by cycle.">
   <meta name="theme-color" content="#f6f3ec">
   <title>Saturation over time · Granulify</title>
   <link rel="alternate" hreflang="pt-BR" href="../../evolucao/index.html">
@@ -12,6 +12,8 @@
   <script defer src="../../idioma.js"></script>
   <script defer src="../../modelo.js"></script>
   <script defer src="../../evolucao/cenarios.js"></script>
+  <script defer src="../../evolucao/dados-reais.js"></script>
+  <script defer src="../../evolucao/reais.js"></script>
   <script defer src="../../evolucao/evolucao.js"></script>
 </head>
 <body>
@@ -33,16 +35,16 @@
   <main>
     <section class="frame evo-intro" aria-labelledby="evo-title">
       <div>
-        <p class="kicker"><span></span> Fictional scenarios · Nine cycles each</p>
+        <p class="kicker"><span></span> Fictional scenarios and real thesis data</p>
         <h1 id="evo-title">When does splitting stop <em>paying off?</em></h1>
       </div>
-      <p>An online store changes its services cycle after cycle. Choose a trajectory and follow the architecture, the team, and the four indicators. In each cycle, the GSM compares what changed against the system's own history and names the result.</p>
+      <p>An online store changes its services cycle after cycle. Choose a trajectory and follow the architecture, the team, and the four indicators. In each cycle, the GSM compares what changed against the system's own history and names the result. Trajectories T0, T1, and T2 replay the animation with the real months of the teams followed in the thesis.</p>
     </section>
 
     <section id="palco" class="frame stage" aria-label="Scenario animation">
       <fieldset class="scenario-picker evo-picker requires-js">
         <legend>Choose a trajectory</legend>
-        <div class="evo-options" id="scenario-options"></div>
+        <div id="scenario-options"></div>
       </fieldset>
       <p class="sr-only" id="scenario-status" role="status"></p>
       <div class="stage-controls">
@@ -139,7 +141,7 @@
         <div><dt>Evidence floor</dt><dd>If the intensity stays below the historical floor, the change is too small to receive a label.</dd></div>
         <div><dt>Saturation</dt><dd>Changing the service count without a clear balance, good or bad, leaves the score between the bands. It is a warning that further splits or merges may not pay for themselves.</dd></div>
       </dl>
-      <p>The trajectories are fictional and the numbers are already summarized by indicator. The chart scales are the same across all four trajectories, to make comparison easier. NB, TV, SS, floor, bands, and labels are calculated on this page with the same operations as the calculation walkthrough: a window of up to 12 cycles, a minimum of 3, the floor at the 25% quantile, and the bands at the 25% and 75% quantiles.</p>
+      <p>The four fictional trajectories come already summarized by indicator and share the same scales, to make comparison easier. Trajectories T0, T1, and T2 use the monthly series from the thesis: each month is a cycle, the indicators come from the recorded metrics, and each real trajectory has its own scale. The labels match Tables 28 and 31 of the thesis. In T1 and T2, as in the reapplication, a constant count can be labeled stable/gain or stable/loss. NB, TV, SS, floor, bands, and labels are calculated on this page with the same operations as the calculation walkthrough: a window of up to 12 cycles, a minimum of 3, the floor at the 25% quantile, and the bands at the 25% and 75% quantiles.</p>
       <div class="hero-actions">
         <a class="action action-secondary" href="../calculation/index.html">See the calculation step by step <span aria-hidden="true">↗</span></a>
         <a class="action action-secondary" href="../index.html#decisao">Back to the checkout case <span aria-hidden="true">↗</span></a>

@@ -1,0 +1,46 @@
+{
+  "schema": {
+    "config": {
+      "clipping_limit": 1.5,
+      "zero_threshold": 0.001,
+      "variation_threshold": 0.001,
+      "efficiency_limit": 0.99,
+      "calibration_window": 12,
+      "minimum_calibration_periods": 3
+    },
+    "dimensions": {
+      "Developmental": {
+        "DS":    "negative",
+        "EV":    "negative"
+      },
+      "Deployment": {
+        "CHURN": "negative",
+        "CFR":   "negative"
+      },
+      "Code Analysis": {
+        "TC":      "positive",
+        "CS_DENS": "negative",
+        "CC_DENS": "negative"
+      },
+      "Operational": {
+        "KCOST": "negative",
+        "HRISK": "negative"
+      }
+    }
+  },
+  "rows": [
+    { "PERIOD": "2023-09", "NS": 3, "CNS": 43, "metrics": { "DS": 0.391, "EV": 2.142, "CHURN": 22, "CFR":  0.00, "TC": 89.26, "CS_DENS":  8.811, "CC_DENS": 0.486, "KCOST": 18, "HRISK":  0.00 } },
+    { "PERIOD": "2023-10", "NS": 1, "CNS": 44, "metrics": { "DS": 0.375, "EV": 2.889, "CHURN": 28, "CFR":  3.12, "TC": 89.12, "CS_DENS":  9.325, "CC_DENS": 0.450, "KCOST": 17, "HRISK":  0.00 } },
+    { "PERIOD": "2023-11", "NS": 1, "CNS": 45, "metrics": { "DS": 0.375, "EV": 2.645, "CHURN": 41, "CFR":  7.69, "TC": 88.85, "CS_DENS": 12.738, "CC_DENS": 0.405, "KCOST": 31, "HRISK":  0.00 } },
+    { "PERIOD": "2023-12", "NS": 3, "CNS": 48, "metrics": { "DS": 0.346, "EV": 4.541, "CHURN": 14, "CFR":  0.00, "TC": 90.30, "CS_DENS": 10.830, "CC_DENS": 0.404, "KCOST": 35, "HRISK":  0.00 } },
+    { "PERIOD": "2024-01", "NS": 2, "CNS": 50, "metrics": { "DS": 0.333, "EV": 2.873, "CHURN": 21, "CFR":  4.76, "TC": 92.40, "CS_DENS":  7.551, "CC_DENS": 0.388, "KCOST": 36, "HRISK":  0.00 } },
+    { "PERIOD": "2024-02", "NS": 1, "CNS": 51, "metrics": { "DS": 0.333, "EV": 3.483, "CHURN": 51, "CFR":  3.85, "TC": 90.42, "CS_DENS":  7.320, "CC_DENS": 0.380, "KCOST": 45, "HRISK":  3.85 } },
+    { "PERIOD": "2024-03", "NS": 0, "CNS": 51, "metrics": { "DS": 0.333, "EV": 3.195, "CHURN": 39, "CFR":  7.89, "TC": 90.07, "CS_DENS":  7.615, "CC_DENS": 0.365, "KCOST": 34, "HRISK":  2.63 } },
+    { "PERIOD": "2024-04", "NS": 3, "CNS": 54, "metrics": { "DS": 0.300, "EV": 2.457, "CHURN": 24, "CFR":  8.33, "TC": 90.31, "CS_DENS":  8.019, "CC_DENS": 0.352, "KCOST": 40, "HRISK":  0.00 } },
+    { "PERIOD": "2024-05", "NS": 0, "CNS": 54, "metrics": { "DS": 0.281, "EV": 3.520, "CHURN": 40, "CFR": 20.00, "TC": 90.39, "CS_DENS":  7.864, "CC_DENS": 0.339, "KCOST": 63, "HRISK":  2.50 } },
+    { "PERIOD": "2024-06", "NS": 2, "CNS": 56, "metrics": { "DS": 0.273, "EV": 1.944, "CHURN": 12, "CFR":  8.33, "TC": 88.39, "CS_DENS":  8.333, "CC_DENS": 0.317, "KCOST": 67, "HRISK":  0.00 } },
+    { "PERIOD": "2024-07", "NS": 1, "CNS": 57, "metrics": { "DS": 0.303, "EV": 2.972, "CHURN": 12, "CFR":  0.00, "TC": 89.36, "CS_DENS":  8.723, "CC_DENS": 0.308, "KCOST": 65, "HRISK": 30.77 } },
+    { "PERIOD": "2024-08", "NS": 5, "CNS": 62, "metrics": { "DS": 0.303, "EV": 3.598, "CHURN":  6, "CFR":  0.00, "TC": 88.93, "CS_DENS":  8.739, "CC_DENS": 0.304, "KCOST": 56, "HRISK": 60.00 } },
+    { "PERIOD": "2024-09", "NS": 0, "CNS": 60, "metrics": { "DS": 0.303, "EV": 1.303, "CHURN":  1, "CFR":  5.33, "TC": 90.67, "CS_DENS":  8.076, "CC_DENS": 0.303, "KCOST": 50, "HRISK":  8.31 } }
+  ]
+}

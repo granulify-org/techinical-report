@@ -37,6 +37,8 @@
 /* Seletor de trajetória (estende .scenario-picker de visual.css) */
 .evo-picker { display: block; }
 .evo-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.evo-group + .evo-group { margin-top: 10px; }
+.evo-group-title { margin: 0 0 5px; color: var(--muted); font: 700 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 
 /* Linha do tempo */
 .timeline {
@@ -84,6 +86,9 @@
 }
 .services li.source { background: var(--rust); border-color: var(--rust); animation: shake .5s ease; }
 .services li.born { animation: born .55s cubic-bezier(.2,.8,.3,1.3) both; background: #443329; border-color: var(--orange); color: #fff0e6; }
+/* Trajetórias reais: muitos serviços sem nome viram quadradinhos. */
+.services.dense { gap: 3px; }
+.services.dense li { width: 13px; height: 13px; padding: 0; border-radius: 2px; }
 @keyframes born { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes shake { 25% { transform: translateX(-2px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }
 

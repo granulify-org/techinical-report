@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Animação de um cenário fictício: como serviços, equipe, indicadores e sinais de saturação do GSM evoluem ciclo a ciclo.">
+  <meta name="description" content="Animação de cenários fictícios e de dados reais da tese: como serviços, equipe, indicadores e sinais de saturação do GSM evoluem ciclo a ciclo.">
   <meta name="theme-color" content="#f6f3ec">
   <title>A saturação ao longo do tempo · Granulify</title>
   <link rel="alternate" hreflang="en" href="../en/evolution/index.html">
@@ -12,6 +12,8 @@
   <script defer src="../idioma.js"></script>
   <script defer src="../modelo.js"></script>
   <script defer src="./cenarios.js"></script>
+  <script defer src="./dados-reais.js"></script>
+  <script defer src="./reais.js"></script>
   <script defer src="./evolucao.js"></script>
 </head>
 <body>
@@ -33,16 +35,16 @@
   <main>
     <section class="frame evo-intro" aria-labelledby="evo-title">
       <div>
-        <p class="kicker"><span></span> Cenários fictícios · Nove ciclos cada</p>
+        <p class="kicker"><span></span> Cenários fictícios e dados reais da tese</p>
         <h1 id="evo-title">Quando dividir deixa de <em>compensar?</em></h1>
       </div>
-      <p>Uma loja online muda seus serviços ciclo após ciclo. Escolha uma trajetória e acompanhe a arquitetura, a equipe e os quatro indicadores. A cada ciclo, o GSM compara o que mudou com o histórico do próprio sistema e dá um nome ao resultado.</p>
+      <p>Uma loja online muda seus serviços ciclo após ciclo. Escolha uma trajetória e acompanhe a arquitetura, a equipe e os quatro indicadores. A cada ciclo, o GSM compara o que mudou com o histórico do próprio sistema e dá um nome ao resultado. As trajetórias T0, T1 e T2 repetem a animação com os meses reais das equipes acompanhadas na tese.</p>
     </section>
 
     <section id="palco" class="frame stage" aria-label="Animação do cenário">
       <fieldset class="scenario-picker evo-picker requires-js">
         <legend>Escolha a trajetória</legend>
-        <div class="evo-options" id="scenario-options"></div>
+        <div id="scenario-options"></div>
       </fieldset>
       <p class="sr-only" id="scenario-status" role="status"></p>
       <div class="stage-controls">
@@ -139,7 +141,7 @@
         <div><dt>Piso de evidência</dt><dd>Se a intensidade fica abaixo do piso histórico, a mudança é pequena demais para receber um rótulo.</dd></div>
         <div><dt>Saturação</dt><dd>Mudar a contagem de serviços sem saldo claro, nem bom nem ruim, deixa o escore entre as faixas. É o aviso de que novas divisões ou uniões podem não pagar o custo.</dd></div>
       </dl>
-      <p>As trajetórias são fictícias e os números já vêm resumidos por indicador. As escalas dos gráficos são as mesmas nas quatro trajetórias, para facilitar a comparação. NB, TV, SS, piso, faixas e rótulos são calculados nesta página com as mesmas operações da trilha do cálculo: janela de até 12 ciclos, mínimo de 3, piso no quantil de 25% e faixas nos quantis de 25% e 75%.</p>
+      <p>As quatro trajetórias fictícias já trazem os números resumidos por indicador e usam as mesmas escalas, para facilitar a comparação. As trajetórias T0, T1 e T2 usam as séries mensais da tese: cada mês é um ciclo, os indicadores saem das métricas registradas e cada trajetória real tem a própria escala. Os rótulos coincidem com as Tabelas 28 e 31 da tese. Em T1 e T2, como na reaplicação, a contagem constante pode receber estável/ganho ou estável/perda. NB, TV, SS, piso, faixas e rótulos são calculados nesta página com as mesmas operações da trilha do cálculo: janela de até 12 ciclos, mínimo de 3, piso no quantil de 25% e faixas nos quantis de 25% e 75%.</p>
       <div class="hero-actions">
         <a class="action action-secondary" href="../calculo/index.html">Ver o cálculo passo a passo <span aria-hidden="true">↗</span></a>
         <a class="action action-secondary" href="../index.html#decisao">Voltar ao caso do checkout <span aria-hidden="true">↗</span></a>
