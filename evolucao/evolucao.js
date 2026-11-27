@@ -100,7 +100,7 @@ const Evolucao = (() => {
   const { scenarios, indicators, regimeCopy, names, service, minimum } = Evolucao;
   const $ = selector => document.querySelector(selector);
   // Escalas comuns às trajetórias fictícias, para que a comparação entre elas seja justa.
-  // Cada trajetória real tem a sua escala: T1 chega a 116 serviços, T2 a 18.
+  // Cada trajetória real tem a sua escala: o Case 2 (T1) chega a 116 serviços, o Case 3 (T2) a 18.
   function scalesFor(scenario) {
     const pool = scenario.group === 'real' ? [scenario] : Object.values(scenarios).filter(item => item.group !== 'real');
     const all = pool.flatMap(item => item.cycles);

@@ -1,6 +1,6 @@
 'use strict';
 
-// Trajetórias reais das equipes da tese (T0, T1 e T2), no mesmo formato de cenarios.js.
+// Trajetórias reais das equipes da tese (T0, T1 e T2, exibidas como Case 1, 2 e 3), no mesmo formato de cenarios.js.
 // Cada mês vira um ciclo: os indicadores I1–I4 são as medianas das variações orientadas das métricas
 // de dados-reais.js (gerado de data/*.json). evolucao.js calcula NB, TV, SS, piso, faixas e regime.
 const CenariosReais = (() => {
@@ -8,21 +8,21 @@ const CenariosReais = (() => {
 
   const teams = {
     t0: {
-      label: t('T0 · Renda Fixa', 'T0 · Fixed Income'),
-      intro: t('Equipe T0, Investimentos e Gestão de Ativos, no Produto A (Renda Fixa). A série vai de setembro de 2023 a setembro de 2024. A equipe é estimada pela razão desenvolvedores por serviço (DS) multiplicada pela contagem.',
-        'Team T0, Investments and Asset Management, in Product A (Fixed Income). The series runs from September 2023 to September 2024. Team size is estimated from the developers-per-service ratio (DS) times the count.'),
+      label: 'Case 1',
+      intro: t('Aplicação inicial do GSM. A série vai de setembro de 2023 a setembro de 2024. A equipe é estimada pela razão desenvolvedores por serviço (DS) multiplicada pela contagem.',
+        'The initial application of the GSM. The series runs from September 2023 to September 2024. Team size is estimated from the developers-per-service ratio (DS) times the count.'),
       team: row => Math.round(row.metrics.DS * row.CNS)
     },
     t1: {
-      label: t('T1 · Adesão', 'T1 · Enrollment'),
-      intro: t('Equipe T1, Adesão e Cadastro de Participantes, no Produto B (Fundos e Previdência). Governança em laço aberto: a equipe decidia as fronteiras sem orientação da pesquisa. Série de junho de 2025 a maio de 2026.',
-        'Team T1, Enrollment and Participant Registration, in Product B (Pension Funds). Open-loop governance: the team decided its boundaries without guidance from the research. Series from June 2025 to May 2026.'),
+      label: 'Case 2',
+      intro: t('Reaplicação do GSM. Governança em laço aberto: a equipe decidia as fronteiras sem orientação da pesquisa. Série de junho de 2025 a maio de 2026.',
+        'Reapplication of the GSM. Open-loop governance: the team decided its boundaries without guidance from the research. Series from June 2025 to May 2026.'),
       team: row => row.metrics.DEV_TMS
     },
     t2: {
-      label: t('T2 · Arrecadação', 'T2 · Collections'),
-      intro: t('Equipe T2, Arrecadação e Gestão de Contribuições, no Produto B (Fundos e Previdência). Governança em laço fechado: arquitetos orientavam e monitoravam as fronteiras. Série de junho de 2025 a maio de 2026.',
-        'Team T2, Collections and Contribution Management, in Product B (Pension Funds). Closed-loop governance: architects guided and monitored the boundaries. Series from June 2025 to May 2026.'),
+      label: 'Case 3',
+      intro: t('Reaplicação do GSM. Governança em laço fechado: arquitetos orientavam e monitoravam as fronteiras. Série de junho de 2025 a maio de 2026.',
+        'Reapplication of the GSM. Closed-loop governance: architects guided and monitored the boundaries. Series from June 2025 to May 2026.'),
       team: row => row.metrics.DEV_TMS
     }
   };
@@ -35,7 +35,7 @@ const CenariosReais = (() => {
     't0-202407': ['Nas revisões, a sucessão de sinais de saturação deslocou o foco de novas divisões para a revisão de fronteiras.', 'In the reviews, consecutive saturation signals shifted the focus from new splits to reviewing boundaries.'],
     't0-202408': ['A saturação se repete. O foco das revisões passa de novas divisões para a revisão de fronteiras.', 'Saturation repeats. The reviews shift their focus from new splits to reviewing boundaries.'],
     't0-202409': ['A plataforma reduziu a contagem de 62 para 60. Os registros relacionam parte da queda de custo à desativação de filas, funções Lambda, monitoração e bancos de dados das cargas retiradas.', 'The platform reduced the count from 62 to 60. The records link part of the cost drop to decommissioning queues, Lambda functions, monitoring, and databases of the removed workloads.'],
-    't1-202602': ['Única decomposição eficiente de T1 na janela observada.', 'T1\'s only efficient decomposition in the observed window.'],
+    't1-202602': ['Única decomposição eficiente deste case na janela observada.', 'This case\'s only efficient decomposition in the observed window.'],
     't1-202603': ['Depois da decomposição eficiente de fevereiro, o inventário continuou crescendo durante três meses de sobredecomposição.', 'After February\'s efficient decomposition, the count kept growing through three months of over-decomposition.'],
     't1-202604': ['Segundo mês seguido de sobredecomposição. O custo operacional chegou a cerca de US$ 5,6 mil.', 'The second consecutive month of over-decomposition. Operational cost reached about US$ 5.6 thousand.'],
     't1-202605': ['Terceiro mês seguido de sobredecomposição. O custo operacional saltou para cerca de US$ 25,9 mil, e a causa não foi confirmada.', 'The third consecutive month of over-decomposition. Operational cost jumped to about US$ 25.9 thousand, and the cause was not confirmed.'],
@@ -102,7 +102,7 @@ const CenariosReais = (() => {
       label: team.label,
       group: 'real',
       unit: t('Mês', 'Month'),
-      // A reaplicação (T1 e T2) separa ganho e perda quando a contagem fica constante.
+      // A reaplicação (T1 e T2, Case 2 e 3) separa ganho e perda quando a contagem fica constante.
       config: { ...config, stable_bands: key !== 't0' },
       start: {
         services: ids(first.CNS),
