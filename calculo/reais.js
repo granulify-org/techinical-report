@@ -2,6 +2,7 @@
 
 // Cenários com as séries mensais reais da tese (T0, T1 e T2), no mesmo formato dos cenários do checkout.
 // Cada mês avaliado tem a sua própria régua: até 12 transições anteriores, como nas Tabelas 28 e 31.
+// Os resultados já vêm calculados em dados-reais.js; este arquivo só monta os textos.
 const GSMReal = (() => {
   const { t, locale } = GSMText;
 
@@ -105,74 +106,54 @@ const GSMReal = (() => {
     return t(`O inventário ficou em ${services(after)}.`, `The service count held at ${after}.`);
   }
 
-  function summarize(values, config) {
-    const NB = GSM.median(values);
-    const TV = GSM.median(values.map(Math.abs));
-    return { NB, TV, ...GSM.score(NB, TV, config) };
-  }
-
+  // Os números de cada mês vêm prontos de dados-reais.js; aqui entram só os textos.
   const cases = {};
   const months = {};
+  const bandText = { alta: ['Faixa alta', 'High band'], baixa: ['Faixa baixa', 'Low band'], intermediaria: ['Faixa intermediária', 'Middle band'] };
   for (const [teamKey, team] of Object.entries(teams)) {
-    const { config: baseConfig, dimensions: groups, rows } = GSMRealData[teamKey];
-    // A reaplicação (T1 e T2) separa ganho e perda quando a contagem fica constante.
-    const config = { ...baseConfig, stable_bands: teamKey !== 't0' };
-    const past = [];
+    const { config, groups, months: results } = GSMRealData[teamKey];
     months[teamKey] = [];
 
-    for (let index = 1; index < rows.length; index++) {
-      const previous = rows[index - 1], current = rows[index];
-      const key = `${teamKey}-${current.period}`;
+    for (const result of results) {
+      const { period, previousPeriod, changes: variations, calibration: computed, band, ...summary } = result;
+      const key = `${teamKey}-${period}`;
       const changes = {};
       const dimensions = GSM.dimensions.map(({ id, name }, group) => {
-        const components = groups[group].map(([metricId, polarity]) => {
+        const components = groups[group].map(metricId => {
           const [ptName, ptUnit, enName, enUnit] = metricText[metricId];
-          const variation = GSM.metricVariation(previous.metrics[metricId], current.metrics[metricId], polarity, config);
+          const variation = variations[metricId];
           return (changes[metricId] = { id: metricId, name: t(ptName, enName), unit: t(ptUnit, enUnit), before: variation.previous, ...variation });
         });
-        return { id, name: GSMText.dimension(id, name), components, value: GSM.median(components.map(metric => metric.r)) };
+        return { id, name: GSMText.dimension(id, name), components, value: result.values[group] };
       });
-      const values = dimensions.map(dimension => dimension.value);
-      const summary = summarize(values, config);
-      const delta = current.CNS - previous.CNS;
-
-      const history = past.slice(-config.calibration_window);
-      const calibration = { history, eligible: [], tau: null, q25: null, q75: null, minimum: config.minimum_calibration_periods };
-      if (history.length >= config.minimum_calibration_periods) {
-        calibration.tau = GSM.quantileTrace(history.map(row => row.TV), .25).value;
-        calibration.eligible = history.filter(row => row.TV >= calibration.tau);
-        const scores = calibration.eligible.map(row => row.SS);
-        calibration.q25 = GSM.quantileTrace(scores, .25).value;
-        calibration.q75 = GSM.quantileTrace(scores, .75).value;
-      }
-      const regime = GSM.classify({ ...summary, ...calibration, delta, historyCount: history.length }, config);
-      const band = calibration.q75 === null ? null
-        : summary.SS >= calibration.q75 ? t('Faixa alta', 'High band')
-        : summary.SS <= calibration.q25 ? t('Faixa baixa', 'Low band')
-        : t('Faixa intermediária', 'Middle band');
+      const history = computed.history.map(row => ({ label: short(row.period), TV: row.TV, SS: row.SS }));
+      const calibration = {
+        history, eligible: computed.eligible.map(index => history[index]),
+        tau: computed.tau, q25: computed.q25, q75: computed.q75, minimum: config.minimum_calibration_periods
+      };
       const note = notes[key] ? t(...notes[key]) : '';
+      const [before, after] = summary.count;
 
       cases[key] = {
         source: 'real',
         team: teamKey,
         teamInfo: team,
-        label: `${team.code} · ${short(current.period)}`,
-        monthLabel: short(current.period),
-        periods: [short(previous.period), short(current.period)],
-        title: title(delta, current.CNS),
+        label: `${team.code} · ${short(period)}`,
+        monthLabel: short(period),
+        periods: [short(previousPeriod), short(period)],
+        title: title(summary.delta, after),
         story: t(
-          `Equipe ${team.code}, ${team.name}. Compare ${long(previous.period)} com ${long(current.period)}.`,
-          `Team ${team.code}, ${team.name}. Compare ${long(previous.period)} with ${long(current.period)}.`
+          `Equipe ${team.code}, ${team.name}. Compare ${long(previousPeriod)} com ${long(period)}.`,
+          `Team ${team.code}, ${team.name}. Compare ${long(previousPeriod)} with ${long(period)}.`
         ) + (note ? ' ' + note : ''),
-        question: t(...questions[regime]),
-        count: [previous.CNS, current.CNS],
+        question: t(...questions[summary.regime]),
+        count: [before, after],
         featured: team.featured,
         stableBands: config.stable_bands,
         config,
         calibration,
-        changes, dimensions, values, ...summary, delta, regime, band
+        changes, dimensions, ...summary, band: band && t(...bandText[band])
       };
-      past.push({ label: short(current.period), TV: summary.TV, SS: summary.SS });
       months[teamKey].push(key);
     }
   }

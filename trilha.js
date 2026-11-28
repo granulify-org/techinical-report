@@ -1,24 +1,13 @@
 'use strict';
 
-const { config, input, history, contrast, july } = EXEMPLO_T0;
+const { config, input, history, contrast } = EXEMPLO_T0;
 const { t, locale, dimension: dimensionName, regime: regimeName, translateStudyMetrics, setLanguageParams } = GSMText;
-const { dimensions, names, median, quantileTrace, metricVariation, score, classify } = GSM;
+const { dimensions, names } = GSM;
 const metrics = translateStudyMetrics(GSM.metrics);
 const [may, june] = input;
-const variations = Object.fromEntries(Object.entries(metrics).map(([key, metric]) => [
-  key, metricVariation(may.metrics[key], june.metrics[key], metric.polarity, config)
-]));
-const indicators = dimensions.map(({ id, fields }) => ({
-  label: id, value: median(fields.map(key => variations[key].r))
-}));
-const nb = median(indicators.map(({ value }) => value));
-const tv = median(indicators.map(({ value }) => Math.abs(value)));
-const juneScore = score(nb, tv, config).SS;
-const floor = quantileTrace(history.map(row => ({ value: row.TV, label: row.period })), .25);
-const eligible = history.filter(row => row.TV >= floor.value);
-const scores = eligible.map(row => ({ value: row.SS, label: row.period }));
-const lower = quantileTrace(scores, .25);
-const upper = quantileTrace(scores, .75);
+// Resultados já calculados de junho (exemplo-calculado.js): a página só os exibe.
+const { variations, indicators, nb, tv, juneScore, floor, lower, upper, regimes, profiles } = EXEMPLO_T0_CALCULO;
+const eligible = history.filter(row => EXEMPLO_T0_CALCULO.eligible.includes(row.period));
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -71,12 +60,11 @@ const metricSelect = $('#metric-select');
 fillSelect(metricSelect, Object.entries(metrics).map(([key, metric]) => [key, `${key} · ${metric.name}`]));
 const selectMetric = toggles('metric', key => {
   metricSelect.value = key;
-  const { previous, current, polarity, r } = variations[key];
+  const { previous, current, polarity, r, magnitude } = variations[key];
   const { name, unit } = metrics[key];
   const digits = unit === '%' ? 2 : (key === 'CHURN' || key === 'KCOST' ? 0 : 3);
   const measure = value => number(value, digits) + (unit === '%' ? '%' : '');
   const unitNote = unit === '%' ? '' : unit;
-  const magnitude = Math.abs((current - previous) / previous);
   const direction = current < previous ? t('queda', 'a decrease') : t('alta', 'an increase');
   const favorableDirection = polarity === 1 ? t('subir', 'an increase') : t('cair', 'a decrease');
   const signal = r > 0 ? t('favorável', 'favorable') : t('desfavorável', 'unfavorable');
@@ -191,16 +179,17 @@ toggles('period', period => {
     tau: floor.value, q25: lower.value, q75: upper.value, historyCount: history.length
   } : observed;
   const delta = row.N - row.previousN;
-  const regime = classify({ ...row, delta }, config);
+  const regime = regimes[period];
   const enoughHistory = regime !== 'HIST';
   const enoughChange = enoughHistory && regime !== 'BE';
   const useBand = enoughChange && delta !== 0;
   const countText = delta === 0 ? t(`Ficou em ${row.N} serviços.`, `The count stayed at ${row.N} services.`) : t(`Foi de ${row.previousN} para ${row.N} serviços (${number(delta, 0, true)}).`, `The count went from ${row.previousN} to ${row.N} services (${number(delta, 0, true)}).`);
   let band = '';
   if (useBand) {
+    // A faixa sai do rótulo já calculado: alta em DE/CE, baixa em SD/CP, intermediária em SAT.
     const ss = number(row.SS);
-    if (row.SS >= row.q75) band = t(`Faixa alta. SS de ${ss} alcança ou supera ${number(row.q75)}.`, `High band. An SS of ${ss} meets or exceeds ${number(row.q75)}.`);
-    else if (row.SS <= row.q25) band = t(`Faixa baixa. SS de ${ss} fica em ${number(row.q25)} ou abaixo.`, `Low band. An SS of ${ss} is at or below ${number(row.q25)}.`);
+    if (['DE', 'CE'].includes(regime)) band = t(`Faixa alta. SS de ${ss} alcança ou supera ${number(row.q75)}.`, `High band. An SS of ${ss} meets or exceeds ${number(row.q75)}.`);
+    else if (['SD', 'CP'].includes(regime)) band = t(`Faixa baixa. SS de ${ss} fica em ${number(row.q25)} ou abaixo.`, `Low band. An SS of ${ss} is at or below ${number(row.q25)}.`);
     else band = t(`Faixa intermediária. SS de ${ss} fica entre ${number(row.q25)} e ${number(row.q75)}.`, `Middle band. An SS of ${ss} falls between ${number(row.q25)} and ${number(row.q75)}.`);
   }
   const rows = [
@@ -221,14 +210,7 @@ profileSelect.value = 'I3';
 
 function showProfile() {
   const dimension = dimensions.find(({ id }) => id === profileSelect.value);
-  const juneValues = dimension.fields.map(key => variations[key].r);
-  const julyValues = dimension.fields.map(key => july[key]);
-  const summaries = [juneValues, julyValues].map(values => ({
-    direction: median(values), magnitude: median(values.map(Math.abs))
-  }));
-  const direction = median(summaries.map(row => row.direction));
-  const magnitude = median(summaries.map(row => row.magnitude));
-  const profile = magnitude === 0 ? 50 : 50 * (1 + direction / magnitude);
+  const { summaries, direction, magnitude, profile } = profiles[dimension.id];
   const signal = profile > 50 ? t('favorável', 'favorable') : profile < 50 ? t('desfavorável', 'unfavorable') : t('neutra', 'neutral');
   $('#profile-view').innerHTML = `<div class="mini-flow">
     ${miniCell(t('Junho', 'June'), number(summaries[0].direction, 4, true), t('Intensidade ', 'Magnitude ') + number(summaries[0].magnitude))}

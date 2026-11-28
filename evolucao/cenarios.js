@@ -2,7 +2,7 @@
 
 // Trajetórias fictícias de uma loja online, nove ciclos cada.
 // `values` traz a variação de cada ciclo já resumida por indicador (I1–I4) e orientada: positivo é favorável.
-// Os rótulos do GSM não ficam aqui: evolucao.js calcula NB, TV, SS, piso, faixas e regime a partir destes dados.
+// Os rótulos do GSM não ficam aqui: NB, TV, SS, piso, faixas e regime de cada ciclo vêm prontos de leituras.js.
 const Cenarios = (() => {
   const { t } = GSMText;
 

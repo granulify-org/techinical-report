@@ -1,8 +1,8 @@
 'use strict';
 
 // Trajetórias reais das equipes da tese (T0, T1 e T2, exibidas como Case 1, 2 e 3), no mesmo formato de cenarios.js.
-// Cada mês vira um ciclo: os indicadores I1–I4 são as medianas das variações orientadas das métricas
-// de dados-reais.js (gerado de data/*.json). evolucao.js calcula NB, TV, SS, piso, faixas e regime.
+// Cada mês vira um ciclo. Contagem, equipe e indicadores I1–I4 vêm prontos de leituras.js (GSMRealData);
+// as leituras do GSM de cada ciclo também (GSMLeituras). Este arquivo só monta os textos.
 const CenariosReais = (() => {
   const { t, locale } = GSMText;
 
@@ -10,20 +10,17 @@ const CenariosReais = (() => {
     t0: {
       label: 'Case 1',
       intro: t('Aplicação inicial do GSM. A série vai de setembro de 2023 a setembro de 2024. A equipe é estimada pela razão desenvolvedores por serviço (DS) multiplicada pela contagem.',
-        'The initial application of the GSM. The series runs from September 2023 to September 2024. Team size is estimated from the developers-per-service ratio (DS) times the count.'),
-      team: row => Math.round(row.metrics.DS * row.CNS)
+        'The initial application of the GSM. The series runs from September 2023 to September 2024. Team size is estimated from the developers-per-service ratio (DS) times the count.')
     },
     t1: {
       label: 'Case 2',
       intro: t('Reaplicação do GSM. Governança em laço aberto: a equipe decidia as fronteiras sem orientação da pesquisa. Série de junho de 2025 a maio de 2026.',
-        'Reapplication of the GSM. Open-loop governance: the team decided its boundaries without guidance from the research. Series from June 2025 to May 2026.'),
-      team: row => row.metrics.DEV_TMS
+        'Reapplication of the GSM. Open-loop governance: the team decided its boundaries without guidance from the research. Series from June 2025 to May 2026.')
     },
     t2: {
       label: 'Case 3',
       intro: t('Reaplicação do GSM. Governança em laço fechado: arquitetos orientavam e monitoravam as fronteiras. Série de junho de 2025 a maio de 2026.',
-        'Reapplication of the GSM. Closed-loop governance: architects guided and monitored the boundaries. Series from June 2025 to May 2026.'),
-      team: row => row.metrics.DEV_TMS
+        'Reapplication of the GSM. Closed-loop governance: architects guided and monitored the boundaries. Series from June 2025 to May 2026.')
     }
   };
 
@@ -78,22 +75,20 @@ const CenariosReais = (() => {
   }
 
   return Object.fromEntries(Object.entries(teams).map(([key, team]) => {
-    const { config, dimensions, rows } = GSMRealData[key];
+    const rows = GSMRealData[key];
     const [first] = rows;
     const steps = rows.slice(1).map((row, i) => {
       const previous = rows[i];
-      const values = dimensions.map(group => GSM.median(group.map(([id, polarity]) =>
-        GSM.metricVariation(previous.metrics[id], row.metrics[id], polarity, config).r)));
       const delta = row.CNS - previous.CNS;
       const note = notes[`${key}-${row.period}`];
       return {
         count: row.CNS,
-        team: team.team(row),
-        values,
+        team: row.team,
+        values: row.values,
         label: short(row.period),
         tick: tick(row.period),
         title: title(delta, row.CNS),
-        text: `${movement(values)}${note ? ' ' + t(...note) : ''}`
+        text: `${movement(row.values)}${note ? ' ' + t(...note) : ''}`
       };
     });
 
@@ -102,14 +97,12 @@ const CenariosReais = (() => {
       label: team.label,
       group: 'real',
       unit: t('Mês', 'Month'),
-      // A reaplicação (T1 e T2, Case 2 e 3) separa ganho e perda quando a contagem fica constante.
-      config: { ...config, stable_bands: key !== 't0' },
       start: {
         services: ids(first.CNS),
-        team: team.team(first),
+        team: first.team,
         label: short(first.period),
         tick: tick(first.period),
-        title: t(`${services(first.CNS)} e ${people(team.team(first))} em ${long(first.period)}.`, `${services(first.CNS)} and ${people(team.team(first))} in ${long(first.period)}.`),
+        title: t(`${services(first.CNS)} e ${people(first.team)} em ${long(first.period)}.`, `${services(first.CNS)} and ${people(first.team)} in ${long(first.period)}.`),
         text: team.intro
       },
       steps

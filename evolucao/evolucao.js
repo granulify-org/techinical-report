@@ -1,11 +1,11 @@
 'use strict';
 
 // Animação das trajetórias de cenarios.js (fictícias) e reais.js (dados da tese).
-// NB, TV, SS, piso, faixas e regime são calculados com as operações de ../modelo.js.
+// NB, TV, SS, piso, faixas e regime de cada ciclo vêm prontos de leituras.js (GSMLeituras).
 // Os textos seguem o idioma da página (GSMText, em ../idioma.js).
 const Evolucao = (() => {
   const { t } = GSMText;
-  const config = { variation_threshold: .001, efficiency_limit: .99, calibration_window: 12, minimum_calibration_periods: 3 };
+  const minimum = 3; // ciclos anteriores que o GSM pede antes de classificar
   const indicators = [
     { id: 'I1', short: t('Equipe', 'Team'), name: GSMText.dimension('I1', 'Eficiência da equipe') },
     { id: 'I2', short: t('Entrega', 'Delivery'), name: GSMText.dimension('I2', 'Qualidade da entrega') },
@@ -51,10 +51,8 @@ const Evolucao = (() => {
 
   // Monta a sequência de ciclos de uma trajetória, com serviços, equipe e leitura do GSM.
   // Trajetórias reais trazem só a contagem (`count`): os serviços viram identificadores sem nome.
-  function build({ start, steps, config: own }) {
-    const settings = { ...config, ...own };
+  function build({ start, steps }, readings) {
     const cycles = [{ index: 0, ...start }];
-    const history = [];
     steps.forEach((step, i) => {
       const previous = cycles[i];
       let services = [...previous.services];
@@ -70,29 +68,16 @@ const Evolucao = (() => {
         services.splice(at, 0, ...step.change.to);
       }
 
-      const NB = GSM.median(step.values);
-      const TV = GSM.median(step.values.map(Math.abs));
-      const { SS } = GSM.score(NB, TV, settings);
-      const window = history.slice(-settings.calibration_window);
-      let tau = null, q25 = null, q75 = null;
-      if (window.length >= settings.minimum_calibration_periods) {
-        tau = GSM.quantileTrace(window.map(row => row.TV), .25).value;
-        const scores = window.filter(row => row.TV >= tau).map(row => row.SS);
-        q25 = GSM.quantileTrace(scores, .25).value;
-        q75 = GSM.quantileTrace(scores, .75).value;
-      }
       const delta = services.length - previous.services.length;
-      const regime = GSM.classify({ TV, SS, tau, q25, q75, delta, historyCount: window.length }, settings);
-      cycles.push({ index: i + 1, ...step, change, services, NB, TV, SS, tau, q25, q75, delta, historyCount: window.length, regime });
-      history.push({ TV, SS });
+      cycles.push({ index: i + 1, ...step, change, services, ...readings[i], delta });
     });
     return cycles;
   }
 
   const sources = { ...Cenarios, ...(typeof CenariosReais === 'undefined' ? {} : CenariosReais) };
-  const scenarios = Object.fromEntries(Object.entries(sources).map(([key, scenario]) => [key, { group: 'ficticio', ...scenario, cycles: build(scenario) }]));
+  const scenarios = Object.fromEntries(Object.entries(sources).map(([key, scenario]) => [key, { group: 'ficticio', ...scenario, cycles: build(scenario, GSMLeituras[key]) }]));
   const names = Object.fromEntries(Object.entries(GSM.names).map(([id, name]) => [id, GSMText.regime(id, name)]));
-  return { scenarios, indicators, regimeCopy, names, service, minimum: config.minimum_calibration_periods };
+  return { scenarios, indicators, regimeCopy, names, service, minimum };
 })();
 
 (() => {
